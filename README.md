@@ -7,7 +7,7 @@ Worked-example guides for three recurring jobs in small companies. Read them on 
 - [Competitor Analysis Report Template for SaaS Founders (Copy It)](https://qordjr2037-ctrl.github.io/workflow-playbooks/k107-competitor-analysis-report-template-saas/)
 - [Industry Market Size 2026: Where to Find Reliable Numbers](https://qordjr2037-ctrl.github.io/workflow-playbooks/k107-industry-market-size-free-sources/)
 - [Market Research Report Cost: DIY, Freelancer, Agency or AI](https://qordjr2037-ctrl.github.io/workflow-playbooks/k107-market-research-report-cost-diy-vs-agency/)
-- [SaaS Pricing Benchmarks: How to Research Competitor Pricing](https://qordjr2037-ctrl.github.io/workflow-playbooks/k107-saas-pricing-benchmarks-how-to-research/)
+- [SaaS Pricing Benchmarks: How to Research Competitor Pricing](https://4eok.185.8.106.224.sslip.io/g/k107-saas-pricing-benchmarks-how-to-research)
 - [TAM SAM SOM for a Niche SaaS: Worked Example and Worksheet](https://qordjr2037-ctrl.github.io/workflow-playbooks/k107-tam-sam-som-niche-saas-worked-example/)
 
 ## Onboarding and training courses from internal docs
@@ -15,13 +15,13 @@ Worked-example guides for three recurring jobs in small companies. Read them on 
 - [eLearning Development Cost: How to Estimate Your Own](https://qordjr2037-ctrl.github.io/workflow-playbooks/k117-elearning-development-cost-estimate-worksheet/)
 - [Employee Onboarding Training Course: A Five-Module Outline](https://qordjr2037-ctrl.github.io/workflow-playbooks/k117-employee-onboarding-training-course-outline/)
 - [Onboarding Quiz Questions With Answer Key: 10-Question Sample](https://qordjr2037-ctrl.github.io/workflow-playbooks/k117-onboarding-quiz-questions-with-answer-key/)
-- [SCORM Course Creator: How to Turn Internal Docs Into a Course](https://qordjr2037-ctrl.github.io/workflow-playbooks/k117-scorm-course-creator-from-internal-docs/)
-- [Turn Internal Documents Into a Training Course in 6 Steps](https://qordjr2037-ctrl.github.io/workflow-playbooks/k117-turn-internal-documents-into-training-course/)
+- [SCORM Course Creator: How to Turn Internal Docs Into a Course](https://4eok.185.8.106.224.sslip.io/g/k117-scorm-course-creator-from-internal-docs)
+- [Turn Internal Documents Into a Training Course in 6 Steps](https://4eok.185.8.106.224.sslip.io/g/k117-turn-internal-documents-into-training-course)
 
 ## Shop-floor SOPs and work instructions
 
 - [8D Report Example: A Filled-In Sample You Can Copy](https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-8d-report-example-machined-part-burrs/)
-- [CNC Machining SOP: Setup, First Article and Run Checks](https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-cnc-machining-sop-setup-first-article/)
+- [CNC Machining SOP: Setup, First Article and Run Checks](https://4eok.185.8.106.224.sslip.io/g/n104-cnc-machining-sop-setup-first-article)
 - [Injection Molding Startup SOP: A Sample Procedure and Checklist](https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-injection-molding-startup-sop-example/)
 - [SOP Template for Manufacturing With a Filled-In Example](https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-sop-template-manufacturing-example/)
 - [Work Instruction Template With a Real Deburr Example](https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-work-instruction-template-deburr-inspect/)
