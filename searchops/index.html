@@ -213,5 +213,24 @@ if(location.hash.startsWith("#r=")){
 <a href="https://qordjr2037-ctrl.github.io/codebase-onboarding-qa-mcp/" style="color:#60a5fa">Codebase Onboarding</a> ·
 <a href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" style="color:#60a5fa">MVP Spec Estimator</a>
 </footer>
+<script>
+(function(){
+  var _t0 = Date.now(), _acts = 0, _sent = false;
+  ['pointerdown','keydown','scroll','input','change'].forEach(function(ev){
+    window.addEventListener(ev, function(){ _acts++; }, {passive:true});
+  });
+  function _flush(ev){
+    if(_sent) return;
+    _sent = true;
+    try{
+      navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
+        p: 'gh:/workflow-playbooks/searchops/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r: document.referrer || ''
+      }));
+    }catch(_){}
+  }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') _flush('hide'); });
+  window.addEventListener('pagehide', function(){ _flush('hide'); });
+})();
+</script>
 </body>
 </html>
