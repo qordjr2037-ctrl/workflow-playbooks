@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear</title>
-<meta name="description" content="Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.">
+<meta name="description" content="Copy an engineering-ready MVP PRD & sprint worksheet, compare ShipShop ($499/mo) vs Jira, Linear & dev agencies, and generate a scoped sprint plan in 5 seconds.">
 <link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/mvp-spec-estimator-template-vs-jira/">
 <meta property="og:title" content="Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear">
-<meta property="og:description" content="Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.">
+<meta property="og:description" content="Copy an engineering-ready MVP PRD & sprint worksheet, compare ShipShop ($499/mo) vs Jira, Linear & dev agencies, and generate a scoped sprint plan in 5 seconds.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://qordjr2037-ctrl.github.io/workflow-playbooks/mvp-spec-estimator-template-vs-jira/">
 <script type="application/ld+json">
@@ -29,56 +29,51 @@ pre{background:#020617;border:1px solid #1e293b;border-radius:8px;padding:14px;o
 .btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
 .btn.sec{background:#1e293b;color:#e2e8f0}
 details{border-bottom:1px solid #1f2937;padding:10px 0}
+.wa-express{margin:14px 0 18px;padding:16px;border-radius:12px;border:1px solid #3b82f6;background:linear-gradient(135deg,#0f172a,#172554);color:#e2e8f0}
+.wa-express-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.wa-express-hd strong{font-size:15px;color:#fff}
+.wa-express-badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#1d4ed8;color:#dbeafe;font-weight:600}
+.wa-express-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:8px}
+.wa-express input[type=text],.wa-express input[type=email]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#f8fafc;font-size:13px}
+.wa-express-ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.wa-express-ft label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin:0;cursor:pointer}
+.wa-express-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wa-express-btn{padding:9px 15px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.wa-express-btn:hover{background:#4ade80}
+.wa-express-pro{padding:9px 15px;border:1px solid #60a5fa;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.wa-express-pro:hover{background:#2563eb}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav><a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/">Workflow Playbooks</a> › <a href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/">Interactive Free Tool</a> › Template &amp; Comparison</nav>
   <h1>Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear</h1>
-  <p class="sub">Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.</p>
+  <p class="sub">Copy an engineering-ready MVP PRD & sprint worksheet, compare ShipShop ($499/mo) vs Jira, Linear & dev agencies, and generate a scoped sprint plan in 5 seconds.</p>
   <div class="btn-row">
-    <a class="btn" href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" onclick="sendB('cta')">Launch Free Interactive MVP Scope & Cost Estimator →</a>
+    <a class="btn" href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" onclick="sendB('cta')">Launch Free MVP Spec Estimator →</a>
     <button class="btn sec" type="button" onclick="copyTpl()">Copy Free Template</button>
   </div>
   <!-- WA_EXPRESS_ORDER_K108 -->
-<style id="wa-express-css">
-.wa-express{margin:14px 0 18px;padding:14px 16px;border-radius:12px;border:1px solid #3b82f6;background:linear-gradient(135deg,#0f172a,#172554);color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wa-express-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.wa-express-hd strong{font-size:15px;color:#fff}
-.wa-express-badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#1d4ed8;color:#dbeafe;font-weight:600}
-.wa-express-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:8px}
-.wa-express input[type=text],.wa-express input[type=email]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#f8fafc;font-size:13px}
-.wa-express-ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
-.wa-express-ft label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin:0;cursor:pointer}
-.wa-express-btn{padding:9px 16px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
-.wa-express-btn:hover{background:#4ade80}
-.wa-express-btn-pro{padding:9px 14px;border:1px solid #60a5fa;border-radius:8px;background:transparent;color:#bfdbfe;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
-.wa-express-btn-pro:hover{background:#1e3a8a}
-.wa-express-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-</style>
-<form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K108/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/mvp-spec-estimator-template-vs-jira/',e:'cta',r:document.referrer||'',d:1000,a:1}))}catch(e){}">
-  <input type="hidden" name="lang" value="en">
-  <input type="hidden" name="utm_source" value="gh-seo-k108">
-  <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
-  <div class="wa-express-hd">
-    <strong>1-Click Express Order (K108): Ready in ~5 Seconds</strong>
-    <span class="wa-express-badge">1 Free Run · No Card · Instant Auto-Delivery</span>
-  </div>
-  <div class="wa-express-grid">
-    <input type="text" name="repo" placeholder="Target stack or repo (required)" value="Next.js + Postgres + Stripe SaaS MVP" required><input type="text" name="request" placeholder="MVP feature scope (required)" value="Booking calendar, deposit checkout, admin dashboard" required><input type="email" name="email" placeholder="Work email (optional)" value="">
-  </div>
-  <div class="wa-express-ft">
-    <label><input type="checkbox" name="consent" value="on" checked required> Agree to immediate digital delivery (~5s auto-generated HTML, no card for free run)</label>
-    <div class="wa-express-acts">
-      <button class="wa-express-btn" type="submit" name="plan" value="free">Get Free PRD &amp; Sprint Plan in 5s →</button>
-      <button class="wa-express-btn-pro" type="submit">Pro Unlimited · $499/mo</button>
+  <form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K108/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/mvp-spec-estimator-template-vs-jira/',e:'cta',r:document.referrer||'',d:Math.max(1000,Date.now()-t0),a:Math.max(1,acts)}))}catch(e){}">
+    <input type="hidden" name="lang" value="en">
+    <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="wa-express-hd">
+      <strong>1-Click Express Runner (K108 · ShipShop): Instant 5-Second Auto-Delivery</strong>
+      <span class="wa-express-badge">1 Free Run · US$ 499 / mo</span>
     </div>
-  </div>
-</form>
-<!-- /WA_EXPRESS_ORDER_K108 -->
+    <div class="wa-express-grid"><input type="text" name="repo" placeholder="Target stack or repo (required)" value="Next.js + Postgres + Stripe SaaS MVP" required><input type="text" name="request" placeholder="MVP feature scope (required)" value="Booking calendar, deposit checkout, admin dashboard" required><input type="email" name="email" placeholder="Work email (optional)" value=""></div>
+    <div class="wa-express-ft">
+      <label><input type="checkbox" name="consent" value="on" checked required> Agree to generate my deliverable (instant HTML output, no login required)</label>
+      <div class="wa-express-btns">
+        <button class="wa-express-btn" type="submit" name="plan" value="free">Generate Free PRD & Sprint Plan →</button>
+        <button class="wa-express-pro" type="submit">Start Pro · US$ 499 / mo</button>
+      </div>
+    </div>
+  </form>
+  <!-- /WA_EXPRESS_ORDER_K108 -->
   <div class="card">
     <h2>Side-by-Side Comparison</h2>
-    <table><thead><tr><th>Tool</th><th>PRD + Story Points</th><th>Fixed-Price Cost Estimate</th><th>Scope-Creep Risk Flags</th><th>Zero-Login Free Tool</th></tr></thead><tbody><tr><td>ShipShop (K108)</td><td>Auto-generated in 60s</td><td>Agency vs Lean Sprint side-by-side</td><td>Automated flag detection</td><td>Yes (100% client-side)</td></tr><tr><td>Jira / Linear</td><td>Manual ticket writing</td><td>None (requires manual sizing)</td><td>None</td><td>No</td></tr><tr><td>Dev Agencies</td><td>1-2 weeks discovery</td><td>$5k-$15k paid discovery</td><td>Often under-scoped initially</td><td>No</td></tr></tbody></table>
+    <table><thead><tr><th>Tool</th><th>PRD + Story Points</th><th>Fixed-Price Cost Estimate</th><th>Scope-Creep Risk Flags</th><th>Zero-Login Free Tool</th></tr></thead><tbody><tr><td>ShipShop (K108)</td><td>Auto-generated in seconds</td><td>Agency vs Lean Sprint side-by-side</td><td>Automated flag detection</td><td>Yes (100% client-side)</td></tr><tr><td>Jira / Linear</td><td>Manual ticket writing</td><td>None (requires manual sizing)</td><td>None</td><td>No</td></tr><tr><td>Dev Agencies</td><td>1-2 weeks discovery</td><td>$5k-$15k paid discovery</td><td>Often under-scoped initially</td><td>No</td></tr></tbody></table>
   </div>
   <div class="card">
     <h2>Copy-Paste Free Template</h2>
