@@ -120,7 +120,7 @@ dave@acme.io,East,1950,Active</textarea></div>
     dedup.slice(0,25).forEach(function(r){
       html += '<tr>' + cols.map(function(c){return '<td>'+esc(r[c]||"")+'</td>';}).join('') + '</tr>';
     });
-    html += '</tbody></table><p style="font-size:12px;color:#64748b;margin-top:8px">Audited offline by <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">SheetBot Rollup</a> — zero data uploaded.</p>';
+    html += '</tbody></table><div class="wa-inline-free" style="margin:12px 0 4px;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want an automated 60s Multi-Tab Rollup &amp; Dedup Spec for these sheets?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById(\'wa-tap-free\');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Rollup Pack →</button></div><p style="font-size:12px;color:#64748b;margin-top:8px">Audited offline by <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">SheetBot Rollup</a> — zero data uploaded.</p>';
     document.getElementById("out").innerHTML = html;
     if(isUser){ acts++; ping("run-ok"); }
   }
