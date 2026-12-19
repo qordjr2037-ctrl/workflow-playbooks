@@ -1,5 +1,7 @@
 # Competitor Battlecard & Pricing TCO MCP (`io.github.qordjr2037-ctrl/competitor-battlecard-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-workflow-playbooks-a4fc6377/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-workflow-playbooks-a4fc6377)
+
 Zero-dependency, offline-first stdio MCP server for B2B SaaS sales enablement, product marketing, and competitive intelligence teams.
 
 ## Tools
