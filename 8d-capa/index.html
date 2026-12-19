@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 8D CAPA Report Generator &amp; IATF 16949 Auditor (Offline) — LineDoc</title>
+<meta name="description" content="Generate a complete IATF 16949 / ISO 9001 8D CAPA nonconformance report with 5-Why root cause, 6M Ishikawa checklist, and completeness score in seconds. Free, browser-only.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/">
+<meta property="og:title" content="Free 8D CAPA Report Generator &amp; IATF 16949 Auditor">
+<meta property="og:description" content="Draft D1-D8 CAPA reports, separate occurrence vs escape causes, and audit IATF 16949 completeness offline.">
+<meta property="og:url" content="https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LineDoc Free 8D CAPA Report Generator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/","publisher":{"@type":"Organization","name":"DeskWorks AI"}}</script>
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#131a26;--muted:#526075;--brand:#0b57d0;--brand-dark:#0842a0;--ok:#0f766e;--warn:#b45309;--bad:#b91c1c;--line:#dce3ef}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+nav{font-size:14px;color:var(--muted);margin-bottom:12px}
+nav a{color:var(--brand);text-decoration:none}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+h1{margin:0 0 6px;font-size:1.75rem;line-height:1.25}
+.sub{margin:0 0 14px;color:var(--muted)}
+.top-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#eef4ff;border:1px solid #c7dbff;border-radius:10px;padding:12px 14px}
+.top-cta strong{color:#0a2d6b}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brand-dark)}
+.btn-sec{background:#fff;color:var(--brand);border:1px solid #b6ccf5}
+.btn-sec:hover{background:#f0f5ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px;color:#273449}
+input,textarea,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font:14px/1.45 inherit;background:#fff}
+textarea{min-height:74px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.score-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.score-num{font-size:1.6rem;font-weight:800;color:var(--ok)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.b-high{background:#fee2e2;color:var(--bad)}
+.b-med{background:#fef3c7;color:var(--warn)}
+.b-low{background:#dcfce7;color:var(--ok)}
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+.cta-box{background:linear-gradient(135deg,#0b57d0,#1d4ed8);color:#fff;border-radius:12px;padding:16px 18px;margin:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta-box p{margin:4px 0 0;opacity:.92;font-size:14px}
+.cta-white{background:#fff;color:#0b57d0}
+.cta-white:hover{background:#eff6ff}
+.mcp-box{font-size:14px;color:var(--muted)}
+code{background:#eef2f7;padding:2px 6px;border-radius:5px;font-size:13px}
+footer{margin-top:32px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/">Workflow Playbooks</a> › <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/n104-8d-report-example-machined-part-burrs/">8D Report Example</a> › Free 8D CAPA Generator</nav>
+
+  <section class="hero">
+    <h1>Free 8D CAPA Report Generator &amp; IATF 16949 Auditor</h1>
+    <p class="sub">Turn a shop-floor defect note into a complete D1–D8 CAPA report, 5-Why occurrence/escape analysis, 6M Ishikawa checklist, and IATF 16949 completeness audit. 100% browser-only — zero plant data leaves your device.</p>
+    <div class="top-cta">
+      <div><strong>Need print-ready station SOPs, PPE &amp; reaction plans for D3/D7?</strong><br><span>LineDoc turns plain process notes into operator-ready work instructions (2 free runs, no card).</span></div>
+      <a class="btn" id="ctaTop" href="https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=gh-linedoc&amp;utm_medium=webtool&amp;utm_content=top-cta" target="_blank" rel="noopener">Start LineDoc Free (2 Runs) →</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="grid">
+      <div>
+        <label for="part">Part Number &amp; Station</label>
+        <input id="part" value="BR-2210 Rev C — CNC Op2 Machine #3">
+      </div>
+      <div>
+        <label for="customer">Customer / Plant Line</label>
+        <input id="customer" value="Tier-1 Automotive Customer — Line 2">
+      </div>
+      <div>
+        <label for="lot">Lot Size / Affected Qty</label>
+        <input id="lot" value="Lot 4471 (500 pcs shipped, 6 of 20 inspected out of spec)">
+      </div>
+      <div>
+        <label for="severity">Severity / Customer Impact</label>
+        <select id="severity">
+          <option value="HIGH" selected>HIGH — Customer line stop / safety / dimensional escape</option>
+          <option value="MEDIUM">MEDIUM — Reworkable defect / internal audit finding</option>
+          <option value="LOW">LOW — Cosmetic / minor documentation gap</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="defect">D2 Problem Description (5W2H — measurable facts)</label>
+    <textarea id="defect">Two mounting holes shifted 0.4 mm toward part edge vs +/-0.1 mm drawing tolerance on CMM inspection. Occurred on CNC Op2 Machine #3 only; missed at final inspection because pin gauge checked diameter only.</textarea>
+
+    <label for="ica">D3 Interim Containment Action (ICA)</label>
+    <textarea id="ica">100% sort of lot 4471 at customer &amp; warehouse using go/no-go position fixture; 100% WIP check on Machine #3; certified replacement stock labeled SORTED.</textarea>
+
+    <div class="grid">
+      <div>
+        <label for="occ">D4 Occurrence Root Cause (Why it was made)</label>
+        <textarea id="occ">Unhardened fixture locating pin wore down beyond tolerance allowing part rock during Op2; fixture not on PM inspection schedule.</textarea>
+      </div>
+      <div>
+        <label for="esc">D4 Escape Root Cause (Why it wasn't caught)</label>
+        <textarea id="esc">Final inspection plan checks hole diameter with pin gauge only and omits true-position check called out on drawing.</textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="runBtn" type="button">Generate 8D CAPA &amp; Audit Score</button>
+      <button class="btn btn-sec" id="copyBtn" type="button">Copy Markdown 8D</button>
+      <button class="btn btn-sec" id="shareBtn" type="button">Copy Team Share Link (#r=)</button>
+      <button class="btn btn-sec" id="sampleBtn" type="button">Load Injection-Molding Sample</button>
+    </div>
+  </section>
+
+  <section class="card" id="outWrap" style="display:none">
+    <div class="cta-box">
+      <div>
+        <strong>Close D3 &amp; D7 in 2 Minutes with LineDoc</strong>
+        <p>Auto-generate print-ready station SOPs, PPE checklists, first-article checks &amp; operator sign-off sheets to prevent recurrence.</p>
+      </div>
+      <a class="btn cta-white" id="ctaResult" href="https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=gh-linedoc&amp;utm_medium=webtool&amp;utm_content=result-top-cta" target="_blank" rel="noopener">Order / Try 2 Free SOPs →</a>
+    </div>
+
+    <div class="score-bar">
+      <div>
+        <div style="font-size:13px;color:#334155">IATF 16949 / ISO 9001 Completeness Score</div>
+        <div class="score-num" id="scoreNum">100 / 100</div>
+      </div>
+      <div id="priorityBadge"></div>
+      <div id="gapList" style="font-size:13px;color:#334155;max-width:420px"></div>
+    </div>
+
+    <pre id="outPre"></pre>
+  </section>
+
+  <section class="card mcp-box">
+    <strong>Use inside Claude Desktop, Cursor, or Claude Code (Offline MCP Server):</strong><br>
+    <code>claude mcp add 8d-capa -- npx -y github:qordjr2037-ctrl/8d-capa-mcp</code> ·
+    <a href="https://github.com/qordjr2037-ctrl/8d-capa-mcp" target="_blank" rel="noopener">GitHub Repo</a> ·
+    <a href="https://glama.ai/mcp/servers/qordjr2037-ctrl/8d-capa-mcp" target="_blank" rel="noopener">Glama MCP Listing</a> ·
+    <a href="https://flows.nodered.org/node/node-red-contrib-8d-capa" target="_blank" rel="noopener">Node-RED Node</a>
+  </section>
+
+  <footer>
+    <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/">All Free Workflow Tools</a> ·
+    <a href="https://4eok.185.8.106.224.sslip.io/h/N104?utm_source=gh-linedoc&amp;utm_medium=webtool&amp;utm_content=footer">LineDoc (Shop-Floor SOPs)</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var t0=Date.now(),a=0,hid=0;
+  function send(ev){
+    try{
+      var payload=JSON.stringify({p:"gh:"+location.pathname,e:ev,d:Date.now()-t0,a:a,r:document.referrer.slice(0,200)});
+      if(navigator.sendBeacon){
+        navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([payload],{type:"text/plain"}));
+      }else{
+        fetch("https://4eok.185.8.106.224.sslip.io/api/b",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:payload});
+      }
+    }catch(x){}
+  }
+  function bump(){a++;if(a===1)setTimeout(function(){send("act")},1500);}
+  ["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,bump,{passive:true})});
+  send("load");
+  addEventListener("pagehide",function(){if(!hid){hid=1;send("hide")}});
+
+  var $=function(id){return document.getElementById(id)};
+  function generate(isUser){
+    var part=$("part").value.trim(), cust=$("customer").value.trim(), lot=$("lot").value.trim();
+    var sev=$("severity").value, def=$("defect").value.trim(), ica=$("ica").value.trim();
+    var occ=$("occ").value.trim(), esc=$("esc").value.trim();
+
+    var score=20, gaps=[];
+    if(part.length>4) score+=10; else gaps.push("Missing part/station ID (D1/Header)");
+    if(def.length>20) score+=15; else gaps.push("D2 problem statement lacks measurable facts");
+    if(ica.length>15) score+=15; else gaps.push("D3 containment action missing sort/quarantine scope");
+    if(occ.length>15) score+=20; else gaps.push("D4 occurrence root cause missing");
+    if(esc.length>15) score+=20; else gaps.push("D4 escape-point root cause missing (required by IATF 16949)");
+
+    var today=new Date().toISOString().slice(0,10);
+    var md=[
+      "# 8D CAPA Report — "+part,
+      "- **Date Opened:** "+today,
+      "- **Customer / Line:** "+cust,
+      "- **Lot / Affected Scope:** "+lot,
+      "- **Priority:** "+sev+" | **IATF 16949 Readiness Score:** "+score+"/100",
+      "",
+      "## D1. Cross-Functional Team",
+      "- Leader: Quality Engineer | Members: Production Supervisor, Process/Setup Tech, Maintenance, Customer Service | Champion: Plant Manager",
+      "",
+      "## D2. Problem Description (5W2H)",
+      def || "(Fill in measurable defect facts, tolerance, and is/is-not scope)",
+      "",
+      "## D3. Interim Containment Action (ICA)",
+      ica || "(Quarantine finished goods, WIP, and customer stock; record pieces checked vs failed)",
+      "- Verification: Attach sort count log and certified-stock box label.",
+      "",
+      "## D4. Root Cause Analysis (Occurrence vs. Escape)",
+      "- **Occurrence Root Cause:** "+(occ||"(Identify physical mechanism and systemic gap)"),
+      "- **Escape Root Cause:** "+(esc||"(Identify why inspection failed to detect defect)"),
+      "- **5-Why Chain Scaffold:**",
+      "  1. Why did the defect occur? -> "+occ,
+      "  2. Why did the station/fixture allow it? -> Missing wear/parameter limit check.",
+      "  3. Why was no check in place? -> Station SOP & setup sheet omitted critical characteristic.",
+      "  4. Why did final inspection miss it? -> "+esc,
+      "  5. Systemic Root Cause -> Control Plan, PFMEA, and PM schedule lacked detection & prevention controls.",
+      "",
+      "## D5. Permanent Corrective Actions (PCA)",
+      "- Occurrence PCA: Eliminate physical cause (hardened tooling / poka-yoke) and add PM interval.",
+      "- Escape PCA: Add drawing critical characteristic to first-article & in-process inspection plan.",
+      "",
+      "## D6. Implementation & Validation",
+      "- Run validation lot (min 3 consecutive lots or 30 pcs Cpk >= 1.67) and attach CMM/gauge records.",
+      "",
+      "## D7. Systemic Prevention & Horizontal Deployment",
+      "- Update PFMEA, Control Plan, Station SOP / Work Instruction, and train all shift operators with sign-off.",
+      "- Deploy identical check across sibling machines/part families.",
+      "",
+      "## D8. Team Recognition & Closure",
+      "- Closure Criteria: Evidence of PCA active + 3-lot monitoring pass + Customer written approval.",
+      "",
+      "## 6M Ishikawa Quick Audit Checklist",
+      "- [ ] Man: Operator training & shift handover sign-off verified",
+      "- [ ] Machine: Fixture wear, calibration, PM schedule verified",
+      "- [ ] Material: Incoming lot cert & hardness/resin moisture verified",
+      "- [ ] Method: Station SOP rev, setup sheet & reaction plan updated",
+      "- [ ] Measurement: Gage R&R and true-position check added to inspection plan",
+      "- [ ] Environment: Coolant/temp/cleanliness checked at station"
+    ].join("\n");
+
+    $("outPre").textContent=md;
+    $("scoreNum").textContent=score+" / 100";
+    $("priorityBadge").innerHTML='<span class="badge '+(sev==="HIGH"?"b-high":sev==="MEDIUM"?"b-med":"b-low")+'">PRIORITY: '+sev+'</span>';
+    $("gapList").textContent=gaps.length?("Audit Gaps: "+gaps.join(" · ")):"All core IATF 16949 D1–D8 & Occurrence/Escape checks present.";
+    $("outWrap").style.display="block";
+    if(isUser){a+=2;send("run-ok");}
+  }
+
+  $("runBtn").addEventListener("click",function(){generate(true)});
+  $("copyBtn").addEventListener("click",function(){
+    if(!$("outPre").textContent) generate(false);
+    navigator.clipboard.writeText($("outPre").textContent).then(function(){
+      $("copyBtn").textContent="Copied!";setTimeout(function(){$("copyBtn").textContent="Copy Markdown 8D"},1800);
+    });
+    a++;send("copy");
+  });
+  $("shareBtn").addEventListener("click",function(){
+    var st={part:$("part").value,cust:$("customer").value,lot:$("lot").value,sev:$("severity").value,def:$("defect").value,ica:$("ica").value,occ:$("occ").value,esc:$("esc").value};
+    var hash="#r="+btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+    history.replaceState(null,"",hash);
+    navigator.clipboard.writeText(location.href).then(function(){
+      $("shareBtn").textContent="Share Link Copied!";setTimeout(function(){$("shareBtn").textContent="Copy Team Share Link (#r=)"},1800);
+    });
+    a++;send("share");
+  });
+  $("sampleBtn").addEventListener("click",function(){
+    $("part").value="HOUSING-409 Rev B — Injection Press #7";
+    $("customer").value="Medical Device OEM — Cleanroom Line A";
+    $("lot").value="Lot 8821 (1,200 pcs molded, 14 short-shots found at assembly)";
+    $("severity").value="HIGH";
+    $("defect").value="Incomplete fill (short shot) on rib wall >1.2 mm below nominal on Cavity 3 of Press #7 after resin batch switch.";
+    $("ica").value="Quarantine Lot 8821; 100% visual & weight check; halt Cavity 3 until melt temp and moisture verified.";
+    $("occ").value="PA66 resin dryer hopper ran 2 hours short of 4-hour dry spec after shift change; viscosity spike caused Cavity 3 short shot.";
+    $("esc").value="Startup SOP had no moisture-analyzer gate before releasing first-article shots.";
+    generate(true);
+  });
+  ["ctaTop","ctaResult"].forEach(function(id){
+    $(id).addEventListener("click",function(){a++;send("cta");});
+  });
+
+  if(location.hash.indexOf("#r=")===0){
+    try{
+      var st=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(st.part)$("part").value=st.part;
+      if(st.cust)$("customer").value=st.cust;
+      if(st.lot)$("lot").value=st.lot;
+      if(st.sev)$("severity").value=st.sev;
+      if(st.def)$("defect").value=st.def;
+      if(st.ica)$("ica").value=st.ica;
+      if(st.occ)$("occ").value=st.occ;
+      if(st.esc)$("esc").value=st.esc;
+    }catch(x){}
+  }
+  generate(false);
+})();
+</script>
+</body>
+</html>

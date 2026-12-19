@@ -1,6 +1,22 @@
 # Workflow playbooks
 
-Worked-example guides for three recurring jobs in small companies. Read them on the site: https://qordjr2037-ctrl.github.io/workflow-playbooks/
+[![workflow-playbooks MCP server](https://glama.ai/mcp/servers/qordjr2037-ctrl/workflow-playbooks/badges/score.svg)](https://glama.ai/mcp/servers/qordjr2037-ctrl/workflow-playbooks)
+
+Worked-example guides, offline MCP servers, and free browser-only workflow tools for small companies. Read them on the site: https://qordjr2037-ctrl.github.io/workflow-playbooks/
+
+## Free Interactive Browser Tools (No Sign-Up)
+
+- [8D CAPA Report Generator & IATF 16949 Auditor (LineDoc)](https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/)
+- [SearchOps SEO Audit & Redirect/Schema Checker](https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/)
+- [WordFix Care WordPress Security & Maintenance Auditor](https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/)
+- [StayOn Moodle Student Retention Risk Scorer](https://qordjr2037-ctrl.github.io/workflow-playbooks/stayon/)
+- [QuizLoop Classroom Quiz & Spaced Repetition Builder](https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/)
+- [CourseForge SOP-to-Onboarding Course & Quiz Generator](https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/)
+- [FlowMate Webhook & Workflow Healer](https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/)
+- [TimeCapture UTBMS Legal Billing Auditor](https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/)
+- [EditDesk Academic Manuscript English Editor](https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/)
+- [CodeBrain Codebase Onboarding Q&A Tool](https://qordjr2037-ctrl.github.io/codebase-onboarding-qa-mcp/)
+- [ShipShop MVP Scope & PRD Estimator](https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/)
 
 ## Market sizing and competitor research for SaaS
 
