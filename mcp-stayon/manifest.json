@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "moodle-student-retention-mcp",
+  "display_name": "Moodle Student Retention & Early-Alert MCP",
+  "version": "0.1.0",
+  "description": "Offline Moodle student-success early-alert risk scorer, empathetic outreach & faculty check-in drafter, and cohort retention ROI auditor.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://qordjr2037-ctrl.github.io/workflow-playbooks/stayon/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/stayon/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/moodle-student-retention-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/moodle-student-retention-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "score_student_risk",
+      "description": "Score a Moodle student's dropout risk (0-100) from inactivity days, missed assignments, grade trend, and forum engagement with actionable early-alert steps."
+    },
+    {
+      "name": "generate_intervention_outreach",
+      "description": "Draft a student Moodle/email check-in, a 1-click faculty confirmation prompt, and an advisor case note for an at-risk learner."
+    },
+    {
+      "name": "audit_cohort_retention_roi",
+      "description": "Calculate saved students, retained tuition revenue, advisor hours saved, and ROI of automated Moodle early-alert retention."
+    }
+  ]
+}

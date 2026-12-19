@@ -1,0 +1,27 @@
+{
+  "name": "moodle-student-retention-mcp",
+  "version": "0.1.0",
+  "description": "Offline Moodle student retention risk scorer, early-alert outreach drafter, and cohort tuition-retention ROI calculator (MCP server).",
+  "main": "lib/retention.js",
+  "bin": {
+    "moodle-student-retention-mcp": "bin/moodle-student-retention-mcp.js"
+  },
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "mcp",
+    "moodle",
+    "student-retention",
+    "student-success",
+    "early-alert",
+    "lms",
+    "higher-ed"
+  ],
+  "author": "DeskWorks AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/moodle-student-retention-mcp.git"
+  }
+}
