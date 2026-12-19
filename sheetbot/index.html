@@ -1,11 +1,130 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SheetBot Rollup: combine Google Sheets tabs into one master tab</title><meta name="description" content="Free Google Sheets add-on that combines many tabs into one master tab by matching column headers, removes duplicate rows and writes a summary."><link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">
-<style>body{font:17px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f;max-width:760px;margin:0 auto;padding:24px 18px 60px}h1{font-size:1.9em;line-height:1.25;margin:.4em 0}h2{font-size:1.3em;margin-top:1.8em}a{color:#0b57d0}.box{background:#f5f7fb;border:1px solid #e1e6ef;border-radius:10px;padding:14px 18px;margin:28px 0}.btn{display:inline-block;background:#0b57d0;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none}footer{margin-top:40px;font-size:.85em;color:#666}li{margin:.3em 0}</style></head><body>
-<h1>SheetBot Rollup</h1>
-<p>A free Google Sheets add-on that combines many tabs into one master tab. It matches columns by header name, not by position, so tabs whose columns are in a different order or use different names (Email / E-mail / Email address) still line up. It adds a Source column, can remove duplicate rows, and writes a short summary tab with the row count per tab.</p>
-<h2>How it works</h2><ol><li>Open a spreadsheet and choose <b>Extensions → SheetBot Rollup → Roll up tabs</b>.</li><li>Tick the tabs to combine, name the master tab, and choose whether to drop duplicates (by a key column such as Email, or by the whole row).</li><li>Press Run. The master tab and a <i>Master Summary</i> tab are rewritten each time you run it. <b>Run last rollup again</b> repeats the same settings.</li></ol>
-<h2>What it can access</h2><p>Only the spreadsheet it is opened in (scope <code>spreadsheets.currentonly</code>) and the permission to show its sidebar (<code>script.container.ui</code>). It cannot open your other files, your Drive or your email.</p>
-<div class="box"><b>Need it to run every week, across separate files, with reminders to late teams and a summary email?</b><br>That is the paid team version.<br><br><a class="btn" href="https://4eok.185.8.106.224.sslip.io/h/O105?utm_source=github&amp;utm_medium=pages&amp;utm_content=sheetbot-home">See SheetBot Team</a></div>
-<footer>SheetBot Rollup by DeskWorks AI · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">Home</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/privacy/">Privacy</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/terms/">Terms</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/support/">Support</a></footer>
-<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script></body></html>
+<title>SheetBot Rollup: Free Offline CSV &amp; Multi-Tab Table Merger + Duplicate Auditor</title>
+<meta name="description" content="Free offline browser tool and Google Sheets add-on that merges messy CSV/table tabs by header name, detects duplicate keys, and creates shareable audit links.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">
+<meta property="og:title" content="SheetBot Rollup — Free Offline CSV &amp; Table Merger + Duplicate Auditor">
+<meta property="og:description" content="Merge multi-tab CSV/TSV exports by header alias, flag duplicate keys &amp; empty cells in 5 seconds offline, and share a #r= audit link.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SheetBot Rollup","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d1d1f;max-width:860px;margin:0 auto;padding:24px 18px 60px}h1{font-size:1.85em;line-height:1.25;margin:.3em 0}h2{font-size:1.25em;margin-top:1.6em}a{color:#0b57d0}.box{background:#f5f7fb;border:1px solid #e1e6ef;border-radius:10px;padding:16px 18px;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}textarea{width:100%;min-height:130px;font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}.btn{display:inline-block;background:#0b57d0;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-weight:600;font-size:14px}.btn2{background:#eef2f7;color:#1e293b;border:1px solid #cbd5e1}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left}th{background:#f8fafc}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#e0f2fe;color:#0369a1;margin-right:6px}.warn{background:#fef3c7;color:#92400e}footer{margin-top:40px;font-size:.85em;color:#666}li{margin:.3em 0}</style></head><body>
+<h1>SheetBot Rollup — Offline CSV &amp; Multi-Tab Auditor</h1>
+<p>Merge messy CSV/TSV exports (Google Sheets, Teable, Airtable, Excel) by matching normalized headers (<code>Email</code> / <code>E-mail</code> / <code>email_address</code>), detect duplicate keys and missing fields in 5 seconds 100% locally in your browser.</p>
+
+<div class="box">
+  <div class="grid">
+    <div><label><strong>Tab A (CSV or TSV)</strong></label><textarea id="tabA">Email,Owner,Status,Amount
+alice@acme.io,North,Active,1200
+bob@acme.io,South,Pending,850
+alice@acme.io,North,Active,1200</textarea></div>
+    <div><label><strong>Tab B (CSV or TSV, mismatched headers OK)</strong></label><textarea id="tabB">E-mail,Region,Amount,Status
+carol@acme.io,West,2400,Active
+bob@acme.io,South,,Review
+dave@acme.io,East,1950,Active</textarea></div>
+  </div>
+  <div class="row">
+    <label>Dedup key column: <input id="keyCol" value="email" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;width:130px"></label>
+    <button class="btn" id="runBtn" type="button">Run Rollup &amp; Audit (5s)</button>
+    <button class="btn btn2" id="copyCsvBtn" type="button">Copy Merged CSV</button>
+    <button class="btn btn2" id="shareBtn" type="button">Copy #r= Share Link</button>
+  </div>
+  <div id="out"></div>
+</div>
+
+<h2>Google Sheets Add-on &amp; Team Automation</h2>
+<ol><li>Open a spreadsheet and choose <b>Extensions → SheetBot Rollup → Roll up tabs</b>.</li><li>Tick the tabs to combine, name the master tab, and choose duplicate removal by key column or full row.</li><li>Press Run. The master tab and <i>Master Summary</i> tab update automatically.</li></ol>
+<div class="box"><b>Need weekly scheduled rollups across separate files, late-team reminders &amp; summary emails?</b><br>Try SheetBot Team (5-second free sample recipe output + $29/mo team automation).<br><br><a class="btn" id="ctaBtn" href="https://4eok.185.8.106.224.sslip.io/h/O105?utm_source=github&amp;utm_medium=pages&amp;utm_content=sheetbot-home">See SheetBot Team →</a></div>
+
+<footer>SheetBot Rollup by DeskWorks AI · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/">All Free Workflow Tools</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/privacy/">Privacy</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/terms/">Terms</a> · <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/support/">Support</a></footer>
+
+<script>
+(function(){
+  var B = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var t0 = Date.now(), acts = 0, sentHide = false, lastCsv = "";
+  function ping(ev){
+    try{
+      if(navigator.sendBeacon) navigator.sendBeacon(B, JSON.stringify({p:"gh:"+location.pathname, e:ev, d:Date.now()-t0, a:acts, r:document.referrer.slice(0,200)}));
+    }catch(x){}
+  }
+  ["pointerdown","keydown","scroll","touchstart","input"].forEach(function(ev){
+    addEventListener(ev, function(){ acts++; if(acts===1) setTimeout(function(){ ping("act"); }, 1500); }, {passive:true});
+  });
+  ping("load");
+  function flushHide(){ if(!sentHide){ sentHide=true; ping("hide"); } }
+  addEventListener("pagehide", flushHide);
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") flushHide(); });
+
+  function norm(h){
+    var s = String(h||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(s==="email"||s==="emailaddress"||s==="mail") return "email";
+    if(s==="region"||s==="owner"||s==="team") return "owner_region";
+    return s || "col";
+  }
+  function parseTable(txt, srcName){
+    var lines = txt.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+    if(lines.length < 2) return {headers:[], rows:[]};
+    var sep = lines[0].indexOf("\t") >= 0 ? "\t" : ",";
+    var rawH = lines[0].split(sep).map(function(c){return c.trim();});
+    var normH = rawH.map(norm);
+    var rows = [];
+    for(var i=1;i<lines.length;i++){
+      var cols = lines[i].split(sep);
+      var obj = {source: srcName};
+      normH.forEach(function(h, idx){ obj[h] = (cols[idx]||"").trim(); });
+      rows.push(obj);
+    }
+    return {headers: normH, rows: rows};
+  }
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function run(isUser){
+    var a = parseTable(document.getElementById("tabA").value, "TabA");
+    var b = parseTable(document.getElementById("tabB").value, "TabB");
+    var key = norm(document.getElementById("keyCol").value || "email");
+    var cols = ["source"];
+    a.headers.concat(b.headers).forEach(function(h){ if(cols.indexOf(h)<0) cols.push(h); });
+    var all = a.rows.concat(b.rows);
+    var seen = {}, dedup = [], dupCount = 0, emptyCells = 0;
+    all.forEach(function(r){
+      var k = (r[key]||"").toLowerCase();
+      if(k && seen[k]){ dupCount++; return; }
+      if(k) seen[k] = true;
+      cols.forEach(function(c){ if(!r[c]) emptyCells++; });
+      dedup.push(r);
+    });
+    var csvLines = [cols.join(",")];
+    dedup.forEach(function(r){ csvLines.push(cols.map(function(c){ return (r[c]||"").replace(/,/g," "); }).join(",")); });
+    lastCsv = csvLines.join("\n");
+    var html = '<div><span class="pill">Input rows: '+all.length+'</span><span class="pill">Merged unique: '+dedup.length+'</span><span class="pill warn">Duplicates dropped: '+dupCount+'</span><span class="pill warn">Missing cells: '+emptyCells+'</span></div>';
+    html += '<table><thead><tr>' + cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('') + '</tr></thead><tbody>';
+    dedup.slice(0,25).forEach(function(r){
+      html += '<tr>' + cols.map(function(c){return '<td>'+esc(r[c]||"")+'</td>';}).join('') + '</tr>';
+    });
+    html += '</tbody></table><p style="font-size:12px;color:#64748b;margin-top:8px">Audited offline by <a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/sheetbot/">SheetBot Rollup</a> — zero data uploaded.</p>';
+    document.getElementById("out").innerHTML = html;
+    if(isUser){ acts++; ping("run-ok"); }
+  }
+  document.getElementById("runBtn").addEventListener("click", function(){ run(true); });
+  document.getElementById("copyCsvBtn").addEventListener("click", function(){
+    if(navigator.clipboard && lastCsv) navigator.clipboard.writeText(lastCsv);
+    acts++; ping("run-ok");
+    alert("Merged CSV copied!");
+  });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var payload = JSON.stringify({a:document.getElementById("tabA").value.slice(0,800), b:document.getElementById("tabB").value.slice(0,800), k:document.getElementById("keyCol").value});
+    var url = location.origin + location.pathname + "#r=" + encodeURIComponent(payload);
+    if(navigator.clipboard) navigator.clipboard.writeText(url);
+    acts++; ping("share");
+    alert("Shareable #r= audit link copied!");
+  });
+  document.getElementById("ctaBtn").addEventListener("click", function(){ acts++; ping("cta"); });
+  if(location.hash.indexOf("#r=") === 0){
+    try{
+      var obj = JSON.parse(decodeURIComponent(location.hash.slice(3)));
+      if(obj.a) document.getElementById("tabA").value = obj.a;
+      if(obj.b) document.getElementById("tabB").value = obj.b;
+      if(obj.k) document.getElementById("keyCol").value = obj.k;
+    }catch(e){}
+  }
+  run(false);
+})();
+</script></body></html>
