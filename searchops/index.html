@@ -63,6 +63,10 @@
       <ul id="issues"></ul>
       <strong>Passed Checks</strong>
       <ul id="passes"></ul>
+      <div class="wa-inline-free" style="margin-top:14px;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+        <div style="font-size:13px;color:#14532d"><strong>Want the full-site JSON-LD, canonical, og:image &amp; robots fix pack in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div>
+        <button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button>
+      </div>
     </div>
   </div>
   <div class="cta">
@@ -162,6 +166,11 @@ if(location.hash.startsWith("#r=")){
     const res=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
     render(res);
   }catch(_){}
+}else{
+  const uEl=document.getElementById("url"), hEl=document.getElementById("html");
+  if(uEl&&!uEl.value) uEl.value="https://acme-saas.example/blog/technical-seo";
+  if(hEl&&!hEl.value) hEl.value='<html><head><title>Acme Blog</title></head><body><h1>SEO Tips</h1><h1>More Tips</h1><img src="hero.png"></body></html>';
+  render(audit(hEl?hEl.value:"", uEl?uEl.value:""));
 }
 </script>
 <!-- WA-EXPRESS-ORDER-START -->
@@ -322,7 +331,7 @@ body{padding-bottom:74px!important}
   if(sb){
     sb.addEventListener('click',function(e){
       if(!e.isTrusted)return;
-      var origShare=document.getElementById('shareBtn');
+      var origShare=document.getElementById('share')||document.getElementById('shareBtn');
       if(origShare){origShare.click();}
       var url=location.href;
       if(url.indexOf('#r=')<0){
