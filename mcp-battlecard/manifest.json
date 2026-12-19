@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "competitor-battlecard-mcp",
+  "display_name": "Competitor Battlecard & Pricing TCO MCP",
+  "version": "0.1.0",
+  "description": "Generate B2B SaaS competitive battlecards, compare multi-vendor pricing TCO, and score competitor market signals offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-battlecard"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-battlecard",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/competitor-battlecard-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/competitor-battlecard-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "build_battlecard",
+      "description": "Generate a B2B SaaS competitive battlecard with landmine questions and objection handling."
+    },
+    {
+      "name": "compare_pricing_tiers",
+      "description": "Compare B2B SaaS vendor pricing tiers and annual TCO for a target seat count."
+    },
+    {
+      "name": "score_competitor_signals",
+      "description": "Score recent competitor market events into a 0-100 threat score and sales play."
+    }
+  ]
+}

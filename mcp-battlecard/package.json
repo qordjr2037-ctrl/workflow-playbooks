@@ -1,0 +1,42 @@
+{
+  "name": "competitor-battlecard-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.qordjr2037-ctrl/competitor-battlecard-mcp",
+  "description": "Offline B2B SaaS competitive battlecard generator, pricing tier TCO comparator, and competitor signal threat scorer MCP server.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "battlecard",
+    "competitive-intelligence",
+    "competitor-analysis",
+    "sales-enablement",
+    "b2b-saas",
+    "pricing-comparison"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "DeskWorks AI"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-battlecard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/workflow-playbooks.git",
+    "directory": "mcp-battlecard"
+  },
+  "bin": {
+    "competitor-battlecard-mcp": "bin/competitor-battlecard-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
