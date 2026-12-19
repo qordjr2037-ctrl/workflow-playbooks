@@ -37,6 +37,7 @@
 <div class="wrap">
   <h1>Free Technical SEO &amp; Schema Auditor</h1>
   <p class="sub">100% client-side audit for HTML meta tags, H1 structure, canonicals, JSON-LD, OpenGraph, image alt text, and robots.txt. Shareable audit links via <code>#r=</code>.</p>
+<div style="margin:0 0 16px;padding:12px 14px;background:#172554;border:1px solid #38bdf8;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-size:.9rem"><strong>On mobile or no HTML handy?</strong> Run a live sample audit in 1 tap — or enter any URL below for a 5-sec free full-site report.</span><button type="button" id="waQuickDemo" style="background:#38bdf8;color:#0f172a;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer">⚡ 1-Tap Live Demo Audit</button></div>
   <div class="grid">
     <div class="card">
       <label for="url">Page URL (optional)</label>
@@ -72,7 +73,7 @@ const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
 const t0 = Date.now();
 function ping(e, a){
   try {
-    navigator.sendBeacon(BEACON, JSON.stringify({p:"gh:/workflow-playbooks/searchops/",e,d:Date.now()-t0,a:a||0,r:document.referrer||location.search||""}));
+    navigator.sendBeacon(BEACON, JSON.stringify({p:"gh:/workflow-playbooks/searchops/",e,d:Date.now()-t0,a:a||0,r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))}));
   } catch(_){}
 }
 ping("load", 0);
@@ -165,7 +166,7 @@ if(location.hash.startsWith("#r=")){
   <form id="wa-order-form-K111" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K111/order">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
-    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Website URL *</label><input type="text" name="site" data-wa-field="site" maxlength="600" required placeholder="https://example.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Primary SEO goal *</label><textarea name="goal" data-wa-field="goal" rows="2" maxlength="6000" required placeholder="Fix Core Web Vitals, crawl budget waste, and rank top 3 for commercial keywords" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Website URL *</label><input type="text" name="site" data-wa-field="site" maxlength="600" required placeholder="https://example.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Primary SEO goal *</label><textarea name="goal" data-wa-field="goal" rows="2" maxlength="6000" required placeholder="Fix Core Web Vitals, crawl budget waste, and rank top 3 for commercial keywords" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">Audit technical SEO, JSON-LD schema, canonicals, and Core Web Vitals</textarea>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
     <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
     <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
@@ -190,7 +191,7 @@ if(location.hash.startsWith("#r=")){
     f.addEventListener('submit', function(){
       syncPrimary();
       try {
-        var p = JSON.stringify({p:'gh:/searchops', e:'cta', d:Math.round(performance.now()), a:1, r:document.referrer||location.search||''});
+        var p = JSON.stringify({p:'gh:/searchops', e:'cta', d:Math.round(performance.now()), a:1, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))});
         if(navigator.sendBeacon) navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', p);
       } catch(e){}
     });
@@ -224,7 +225,7 @@ if(location.hash.startsWith("#r=")){
     _sent = true;
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
-        p: 'gh:/workflow-playbooks/searchops/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:document.referrer||location.search||''
+        p: 'gh:/workflow-playbooks/searchops/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))
       }));
     }catch(_){}
   }
@@ -232,5 +233,7 @@ if(location.hash.startsWith("#r=")){
   window.addEventListener('pagehide', function(){ _flush('hide'); });
 })();
 </script>
+
+<script>(function(){var b=document.getElementById('waQuickDemo');if(!b)return;b.addEventListener('click',function(){var s=document.getElementById('sample'),r=document.getElementById('run'),sc=document.getElementById('score');if(s)s.click();if(r)r.click();if(sc&&sc.scrollIntoView)sc.scrollIntoView({behavior:'smooth',block:'center'});});})();</script>
 </body>
 </html>

@@ -98,7 +98,7 @@ Follow up with affected enterprise customers within 24 hours after an incident p
           e: ev,
           d: Math.round((Date.now() - t0) / 100) / 10,
           a: acts,
-          r:document.referrer||location.search||''
+          r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))
         });
         try {
           if (navigator.sendBeacon) navigator.sendBeacon(B_URL, payload);
@@ -240,7 +240,7 @@ Follow up with affected enterprise customers within 24 hours after an incident p
     f.addEventListener('submit', function(){
       syncPrimary();
       try {
-        var p = JSON.stringify({p:'gh:/courseforge', e:'cta', d:Math.round(performance.now()), a:1, r:document.referrer||location.search||''});
+        var p = JSON.stringify({p:'gh:/courseforge', e:'cta', d:Math.round(performance.now()), a:1, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))});
         if(navigator.sendBeacon) navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', p);
       } catch(e){}
     });
@@ -260,7 +260,7 @@ Follow up with affected enterprise customers within 24 hours after an incident p
     _sent = true;
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
-        p: 'gh:/workflow-playbooks/courseforge/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:document.referrer||location.search||''
+        p: 'gh:/workflow-playbooks/courseforge/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))
       }));
     }catch(_){}
   }
