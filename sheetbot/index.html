@@ -43,7 +43,7 @@ dave@acme.io,East,1950,Active</textarea></div>
   var t0 = Date.now(), acts = 0, sentHide = false, lastCsv = "";
   function ping(ev){
     try{
-      if(navigator.sendBeacon) navigator.sendBeacon(B, JSON.stringify({p:"gh:"+location.pathname, e:ev, d:Date.now()-t0, a:acts, r:document.referrer.slice(0,200)}));
+      if(navigator.sendBeacon) navigator.sendBeacon(B, JSON.stringify({p:"gh:"+location.pathname, e:ev, d:Date.now()-t0, a:acts, r:(document.referrer||location.search||"").slice(0,200)}));
     }catch(x){}
   }
   ["pointerdown","keydown","scroll","touchstart","input"].forEach(function(ev){
