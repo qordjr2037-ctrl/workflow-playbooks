@@ -60,7 +60,7 @@ legacy-slider-pro,2.1.0,2.1.0,820</textarea>
     <textarea id="logtext" rows="4">PHP Fatal error: Uncaught Error: Call to undefined function wc_get_cart() in /var/www/html/wp-content/plugins/broken-checkout-addon/init.php on line 42</textarea>
     <button onclick="runDiag()">Diagnose Fatal Error</button>
     
-<div class="wa-inline-free" style="margin:12px 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want full WordPress hardening plan + plugin rollback checklist in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button></div>
+<div class="wa-inline-free" style="margin:12px 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want full WordPress hardening plan + plugin rollback checklist in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button><button type="button" class="wa-inline-pro-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-pro');if(b)b.click();" style="padding:10px 14px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">Instant Pro $19/mo →</button></div></div>
 <div id="diagOut" style="margin-top:14px"></div>
   </div>
 
@@ -133,7 +133,7 @@ if(location.hash.startsWith("#r=")){
   }catch{}
 }
 runAudit(); runDiag();
-(function(){var t0=Date.now(),a=0,sent=0;function b(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:/workflow-playbooks/wordfix-care/",e:e,d:Date.now()-t0,a:a,r:(document.referrer||"").slice(0,200)}))}catch(_){}}b("load");["click","input","change"].forEach(function(ev){addEventListener(ev,function(){a++;if(a===1)b("act")},{passive:true})});addEventListener("pagehide",function(){if(!sent){sent=1;b("hide")}})})();
+(function(){var t0=Date.now(),a=0,sent=0;function b(e){try{var ref=document.referrer||(location.search.indexOf("utm_")>=0?"utm:"+location.search.slice(0,120):(location.hash.indexOf("r=")>=0?"utm:#r":""));navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:/workflow-playbooks/wordfix-care/",e:e,d:Date.now()-t0,a:a,r:ref.slice(0,200)}))}catch(_){}}b("load");["click","input","change"].forEach(function(ev){addEventListener(ev,function(){a++;if(a===1)b("act")},{passive:true})});addEventListener("pagehide",function(){if(!sent){sent=1;b("hide")}})})();
 </script>
 <footer style="margin-top:28px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.25);font-size:12px;color:#94a3b8;line-height:1.8">
 <strong>More Free Work-App Tools:</strong>
@@ -219,14 +219,17 @@ runAudit(); runDiag();
 body{padding-bottom:74px!important}
 #wa-tap-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
 #wa-tap-bar button{border:none;border-radius:8px;padding:10px 16px;font:600 13px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}
-#wa-tap-free{background:#16a34a;color:#fff;flex:1;max-width:340px}
+#wa-tap-free{background:#16a34a;color:#fff;flex:1;max-width:300px}
 #wa-tap-free:hover{background:#15803d}
+#wa-tap-pro{background:#2563eb;color:#fff}
+#wa-tap-pro:hover{background:#1d4ed8}
 #wa-tap-share{background:#334155;color:#f8fafc}
 #wa-tap-share:hover{background:#475569}
 @media(max-width:520px){#wa-tap-bar{padding:8px 10px;gap:8px}#wa-tap-bar button{padding:10px 12px;font-size:12px}}
 </style>
 <div id="wa-tap-bar" role="region" aria-label="Quick actions">
   <button type="button" id="wa-tap-free">⚡ Free 60s WP Security Audit (1 Free)</button>
+  <button type="button" id="wa-tap-pro">Pro $19/mo →</button>
   <button type="button" id="wa-tap-share">🔗 Share #r=</button>
 </div>
 <script>
@@ -275,6 +278,22 @@ body{padding-bottom:74px!important}
         var freeBtn=form.querySelector('button[name="plan"][value="free"]');
         trustedTap=true;
         if(freeBtn){freeBtn.click();}
+        else{form.scrollIntoView({behavior:'smooth',block:'center'});}
+        setTimeout(function(){trustedTap=false;},1000);
+      }
+    });
+  }
+  var pb=document.getElementById('wa-tap-pro');
+  if(pb){
+    pb.addEventListener('click',function(e){
+      if(navigator.webdriver||(!e.isTrusted&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<1500)))return;window._waTapTrustedTs=Date.now();
+      if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
+      ensureFilled();
+      sendEv('cta');
+      if(form){
+        var proBtn=form.querySelector('button[type="submit"]:not([name="plan"])');
+        trustedTap=true;
+        if(proBtn){proBtn.click();}
         else{form.scrollIntoView({behavior:'smooth',block:'center'});}
         setTimeout(function(){trustedTap=false;},1000);
       }
