@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/wordpress-security-maintenance-mcp",
+  "title": "WordPress Security & Maintenance MCP",
+  "description": "Offline WordPress plugin update risk auditor, PHP debug.log WSOD diagnoser & maintenance runbook MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-wordfix"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/wordfix-mcp-v0.1.0/wordpress-security-maintenance-mcp-0.1.0.mcpb",
+      "fileSha256": "adb85b176975fcad5e311a1a1bd0f5d453988eabfb431936ba0d0d6e83e676c0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

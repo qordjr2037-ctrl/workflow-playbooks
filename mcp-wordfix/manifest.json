@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "wordpress-security-maintenance-mcp",
+  "display_name": "WordPress Security & Maintenance MCP",
+  "version": "0.1.0",
+  "description": "Offline WordPress plugin update risk auditor, PHP debug.log WSOD/fatal error diagnoser, and zero-downtime maintenance & rollback runbook builder.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-wordfix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/wordpress-security-maintenance-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/wordpress-security-maintenance-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_wp_plugins",
+      "description": "Audit WordPress plugins, versions, and PHP runtime for update risk, breaking-change priority, and staging-first update sequence."
+    },
+    {
+      "name": "diagnose_wp_error_log",
+      "description": "Parse WordPress debug.log or PHP fatal/WSOD stack traces to pinpoint the offending plugin/theme slug, root cause, and safe WP-CLI recovery steps."
+    },
+    {
+      "name": "build_wp_maintenance_plan",
+      "description": "Generate a zero-downtime WordPress backup, staging smoke-test, visual regression, and rollback maintenance runbook."
+    }
+  ]
+}

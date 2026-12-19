@@ -1,0 +1,25 @@
+{
+  "name": "wordpress-security-maintenance-mcp",
+  "version": "0.1.0",
+  "description": "Offline WordPress plugin update risk auditor, PHP debug.log fatal error diagnoser, and zero-downtime maintenance runbook generator MCP server (WordFix Care).",
+  "type": "module",
+  "bin": {
+    "wordpress-security-maintenance-mcp": "bin/wordpress-security-maintenance-mcp.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "mcp",
+    "wordpress",
+    "wordpress-security",
+    "wp-maintenance",
+    "plugin-audit",
+    "debug-log",
+    "wp-cli"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

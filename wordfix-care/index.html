@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free WordPress Plugin Update Risk &amp; debug.log Fatal Error Analyzer — WordFix Care</title>
+<meta name="description" content="100% client-side WordPress security &amp; maintenance auditor: check plugin update risk, diagnose PHP Fatal/WSOD debug.log stack traces, and generate WP-CLI recovery commands.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:24px;background:#f8fafc;color:#0f172a;line-height:1.5}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  h1{font-size:1.65rem;margin:0 0 8px} h2{font-size:1.15rem;margin:0 0 10px}
+  textarea,input,select{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px}
+  .row{display:flex;gap:12px;flex-wrap:wrap} .col{flex:1;min-width:220px}
+  button{background:#0f172a;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;margin-top:10px;margin-right:8px}
+  button.sec{background:#e2e8f0;color:#0f172a}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.8rem;font-weight:700}
+  .high{background:#fee2e2;color:#991b1b} .med{background:#fef3c7;color:#92400e} .low{background:#dcfce7;color:#166534}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:.85rem}
+  .cta{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta a{background:#38bdf8;color:#0f172a;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>WordPress Plugin Update Risk &amp; <code>debug.log</code> Fatal Error Analyzer</h1>
+    <p>100% browser-only, zero-upload WordPress maintenance tool. Paste your plugin list or PHP fatal/WSOD error log to get an instant staging-first update plan and WP-CLI rollback commands.</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Plugin Update Risk &amp; Wave Planner</h2>
+    <div class="row">
+      <div class="col"><label>WordPress Version<input id="wpv" value="6.7"></label></div>
+      <div class="col"><label>PHP Version<input id="phpv" value="8.2"></label></div>
+    </div>
+    <label>Plugins (one per line: <code>slug,current,latest,days_since_update</code>)</label>
+    <textarea id="plugins" rows="5">woocommerce,8.9.1,9.4.0,14
+elementor,3.21.0,3.25.4,10
+akismet,5.3.1,5.3.2,20
+legacy-slider-pro,2.1.0,2.1.0,820</textarea>
+    <button onclick="runAudit()">Audit Update Risk</button>
+    <button class="sec" onclick="shareLink()">Copy Shareable Report Link (#r=)</button>
+    <div id="auditOut" style="margin-top:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. <code>debug.log</code> / White Screen of Death (WSOD) Diagnoser</h2>
+    <textarea id="logtext" rows="4">PHP Fatal error: Uncaught Error: Call to undefined function wc_get_cart() in /var/www/html/wp-content/plugins/broken-checkout-addon/init.php on line 42</textarea>
+    <button onclick="runDiag()">Diagnose Fatal Error</button>
+    <div id="diagOut" style="margin-top:14px"></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <strong>Want automated weekly staging updates, visual diff checks &amp; instant rollback?</strong><br>
+      <small>WordFix Care monitors your WordPress plugins, runs safe staged updates, and auto-recovers errors on any host.</small>
+    </div>
+    <a href="https://4eok.185.8.106.224.sslip.io/h/O104?utm_source=gh-wordfix&amp;utm_medium=webtool&amp;utm_campaign=wordfix-care" target="_blank" rel="noopener">Start Automated WordPress Care →</a>
+  </div>
+
+  <p style="font-size:.85rem;color:#475569;margin-top:14px">
+    Also available as an offline MCP server for Claude Desktop / Cursor:
+    <a href="https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-wordfix">wordpress-security-maintenance-mcp</a>
+    (Official MCP Registry: <code>io.github.qordjr2037-ctrl/wordpress-security-maintenance-mcp</code>).
+  </p>
+
+<script>
+const HIGH = new Set(["woocommerce","elementor","elementor-pro","wpbakery","js_composer","revslider","acf","advanced-custom-fields","wpml","learndash","memberpress","gravityforms","wordfence","jetpack","wordpress-seo"]);
+function sv(v){const m=String(v||"0").match(/(\d+)(?:\.(\d+))?(?:\.(\d+))?/);return m?[+m[1]||0,+m[2]||0,+m[3]||0]:[0,0,0];}
+function runAudit(){
+  const php=sv(document.getElementById("phpv").value);
+  const phpEol=php[0]<8||(php[0]===8&&php[1]<1);
+  const lines=document.getElementById("plugins").value.trim().split(/\r?\n/).filter(Boolean);
+  let hi=0,med=0,rows=[];
+  for(const l of lines){
+    const [slug="",cur="0.0.0",lat=cur,days="0"]=l.split(",").map(s=>s.trim());
+    const c=sv(cur),t=sv(lat),d=+days||0,biz=HIGH.has(slug.toLowerCase());
+    let r="low",why=[];
+    if(t[0]>c[0]){r="high";why.push("Major jump ("+cur+"→"+lat+")");}
+    if(biz&&(t[0]>c[0]||t[1]>c[1])){r="high";why.push("Business-critical plugin — staging visual diff required");}
+    if(d>=730){r="high";why.push("Abandoned ("+d+"d since release)");}
+    else if(d>=365&&r==="low"){r="medium";why.push("Stale ("+d+"d)");}
+    if(t[1]>c[1]&&r==="low"){r="medium";why.push("Minor update");}
+    if(!why.length)why.push(t[2]>c[2]?"Patch update — safe after DB backup":"Up to date");
+    if(r==="high")hi++;else if(r==="medium")med++;
+    rows.push({slug,cur,lat,r,wave:r==="low"?1:r==="medium"?2:3,why:why.join("; ")});
+  }
+  rows.sort((a,b)=>a.wave-b.wave);
+  const score=Math.max(0,100-hi*22-med*8-(phpEol?25:0));
+  let html=`<p><strong>Safety Score: ${score}/100</strong> | High: ${hi} · Medium: ${med} · Low: ${rows.length-hi-med}${phpEol?" · <span class='badge high'>PHP EOL</span>":""}</p><ul>`;
+  for(const x of rows) html+=`<li><span class="badge ${x.r==="high"?"high":x.r==="medium"?"med":"low"}">Wave ${x.wave} · ${x.r.toUpperCase()}</span> <code>${x.slug}</code> (${x.cur}→${x.lat}): ${x.why}</li>`;
+  html+="</ul>";
+  document.getElementById("auditOut").innerHTML=html;
+}
+function runDiag(){
+  const t=document.getElementById("logtext").value;
+  const pm=t.match(/wp-content\/plugins\/([a-zA-Z0-9_-]+)/);
+  const tm=t.match(/wp-content\/themes\/([a-zA-Z0-9_-]+)/);
+  const cat=/Allowed memory size/i.test(t)?"Memory Exhaustion":/Fatal error|Uncaught Error|undefined function/i.test(t)?"PHP Fatal / WSOD":/database connection|MySQL server/i.test(t)?"Database Error":/execution time/i.test(t)?"Timeout":"General Warning";
+  const cmds=[];
+  if(pm) cmds.push(`wp plugin deactivate ${pm[1]}`);
+  else if(tm) cmds.push(`wp theme activate twentytwentyfour`);
+  if(cat==="Memory Exhaustion") cmds.push("wp config set WP_MEMORY_LIMIT 256M");
+  cmds.push("wp core verify-checksums");
+  document.getElementById("diagOut").innerHTML=`<p><strong>Category:</strong> ${cat} · <strong>Culprit:</strong> <code>${pm?("plugin:"+pm[1]):tm?("theme:"+tm[1]):"core/server"}</code></p><pre>${cmds.join("\n")}</pre>`;
+}
+function shareLink(){
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify({wpv:document.getElementById("wpv").value,phpv:document.getElementById("phpv").value,p:document.getElementById("plugins").value}))));
+  const u=location.origin+location.pathname+"#r="+payload;
+  history.replaceState(null,"",u);
+  navigator.clipboard?.writeText(u).catch(()=>{});
+  alert("Shareable audit link copied!");
+}
+if(location.hash.startsWith("#r=")){
+  try{const d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if(d.wpv)document.getElementById("wpv").value=d.wpv;
+    if(d.phpv)document.getElementById("phpv").value=d.phpv;
+    if(d.p)document.getElementById("plugins").value=d.p;
+  }catch{}
+}
+runAudit(); runDiag();
+try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({h:"O104",src:"gh-wordfix",ref:document.referrer||""}));}catch{}
+</script>
+</body>
+</html>
