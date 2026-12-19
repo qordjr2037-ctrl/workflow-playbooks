@@ -290,7 +290,7 @@ body{padding-bottom:74px!important}
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent)){
         e.preventDefault();return false;
       }
-      if(!e.isTrusted&&!trustedTap){
+      if(navigator.webdriver||(!e.isTrusted&&!trustedTap&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<2000))){
         e.preventDefault();return false;
       }
       ensureFilled();
@@ -300,7 +300,7 @@ body{padding-bottom:74px!important}
   var fb=document.getElementById('wa-tap-free');
   if(fb){
     fb.addEventListener('click',function(e){
-      if(!e.isTrusted)return;
+      if(navigator.webdriver||(!e.isTrusted&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<1500)))return;window._waTapTrustedTs=Date.now();
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
       ensureFilled();
       sendEv('cta');

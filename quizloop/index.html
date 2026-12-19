@@ -52,7 +52,7 @@ Ribosome: Structure that synthesizes proteins from mRNA</textarea>
 </div>
 
 
-<div class="wa-inline-free" style="margin:12px 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want full spaced-repetition quiz bank + team study guide in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" class="wa-inline-free-btn" onclick="var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button></div>
+<div class="wa-inline-free" style="margin:12px 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want full spaced-repetition quiz bank + team study guide in 60s?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button></div>
 <div id="out" class="card" style="display:none">
   <h3>1-3-7-21 Day Spaced-Repetition Schedule</h3>
   <table>
@@ -258,7 +258,7 @@ body{padding-bottom:74px!important}
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent)){
         e.preventDefault();return false;
       }
-      if(!e.isTrusted&&!trustedTap){
+      if(navigator.webdriver||(!e.isTrusted&&!trustedTap&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<2000))){
         e.preventDefault();return false;
       }
       ensureFilled();
@@ -268,7 +268,7 @@ body{padding-bottom:74px!important}
   var fb=document.getElementById('wa-tap-free');
   if(fb){
     fb.addEventListener('click',function(e){
-      if(!e.isTrusted)return;
+      if(navigator.webdriver||(!e.isTrusted&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<1500)))return;window._waTapTrustedTs=Date.now();
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
       ensureFilled();
       sendEv('cta');

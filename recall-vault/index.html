@@ -119,7 +119,7 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;
     html += '</ul><div style="margin-top:12px;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want deeper SM-2 Q&amp;A + 1-page Topic Synthesis + Obsidian Markdown export?</strong><br>Ready in 60s — 100% free, no email or card required.</div><button type="button" id="waInlineFreeBtn" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px">⚡ Get Free 60s Pack →</button></div></div>';
     document.getElementById('out').innerHTML = html;
     var ib = document.getElementById('waInlineFreeBtn');
-    if(ib) ib.addEventListener('click', function(){ var tb = document.getElementById('wa-tap-free'); if(tb) tb.click(); });
+    if(ib) ib.addEventListener('click', function(ev){ if(ev&&ev.isTrusted===false)return; window._waTapTrustedTs=Date.now(); var tb = document.getElementById('wa-tap-free'); if(tb) tb.click(); });
     if(isUser) ping('run-ok');
   }
   document.getElementById('runBtn').addEventListener('click', function(){ render(true); });
@@ -203,7 +203,7 @@ body{padding-bottom:74px!important}
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent)){
         e.preventDefault();return false;
       }
-      if(!e.isTrusted&&!trustedTap){
+      if(navigator.webdriver||(!e.isTrusted&&!trustedTap&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<2000))){
         e.preventDefault();return false;
       }
       ensureFilled();
@@ -213,7 +213,7 @@ body{padding-bottom:74px!important}
   var fb=document.getElementById('wa-tap-free');
   if(fb){
     fb.addEventListener('click',function(e){
-      if(!e.isTrusted)return;
+      if(navigator.webdriver||(!e.isTrusted&&!(window._waTapTrustedTs&&Date.now()-window._waTapTrustedTs<1500)))return;window._waTapTrustedTs=Date.now();
       if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
       ensureFilled();
       sendEv('cta');
