@@ -62,7 +62,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:aut
 <div id="out" class="card" style="display:none">
   <h3>Self-Healing Diagnosis &amp; Production Blueprint</h3>
   <pre id="specOut"></pre>
-  <div class="wa-inline-free" style="margin:12px 0 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want the full 60s Idempotency + Retry + DLQ Runbook for this webhook?</strong><br>Ready in 60s — 100% free, no email or card required.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;margin:0">⚡ Generate Free 60s Runbook →</button><button type="button" class="wa-inline-pro-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-pro');if(b)b.click();" style="padding:10px 14px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;margin:0">Instant Pro $100/mo →</button></div></div>
+  <div class="wa-inline-free" style="margin:12px 0 0;padding:12px 14px;background:#ecfdf5;border:1px solid #86efac;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:13px;color:#14532d"><strong>Want the full 60s Idempotency + Retry + DLQ Runbook for this webhook?</strong><br>Ready in 60s — 100% free, no email or card required.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wa-inline-free-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-free');if(b)b.click();" style="padding:10px 16px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;margin:0">⚡ Generate Free 60s Runbook →</button><button type="button" class="wa-inline-pro-btn" onclick="if(event&&event.isTrusted===false)return;window._waTapTrustedTs=Date.now();var b=document.getElementById('wa-tap-pro');if(b)b.click();" style="padding:10px 14px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;margin:0">Instant Pro $100/mo →</button></div><div style="width:100%;font-size:11px;color:#475569;margin-top:4px">🔒 Polar.sh (Stripe) checkout · ⚡ Automated delivery (&lt;60s) · Final sale once delivered</div></div>
 </div>
 
 <div class="cta">
@@ -175,6 +175,7 @@ document.getElementById('shareBtn').addEventListener('click', () => {
       <button type="submit" name="plan" value="free" style="padding:12px 22px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer">⚡ Generate Free 60s Runbook (No Email · No Card)</button>
       <button type="submit" style="padding:11px 16px;background:#fff;color:#475569;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;cursor:pointer">Hosted FlowMate · $100/mo</button>
     </div>
+    <p style="margin:8px 0 0;font-size:11.5px;color:#64748b">🔒 Secure Polar.sh (Stripe) checkout · ⚡ Instant automated delivery (&lt;60s) · Final sale once delivered.</p>
   </form>
   <script>
   (function(){
@@ -182,9 +183,19 @@ document.getElementById('shareBtn').addEventListener('click', () => {
     if(!f) return;
     function syncPrimary(){
       var pf = f.querySelector('[data-wa-field="workflow"]');
-      if(pf && !pf.value.trim()){
-        var src = document.querySelector('textarea:not([data-wa-field])');
-        if(src && src.value && src.value.trim()) pf.value = src.value.trim().slice(0, 5800);
+      var tf = f.querySelector('[data-wa-field="tools"]');
+      var ev = document.getElementById('ev');
+      var dest = document.getElementById('dest');
+      var code = document.getElementById('code');
+      var err = document.getElementById('err');
+      var parts = [];
+      if(ev && ev.value && ev.value.trim()) parts.push('Event: ' + ev.value.trim());
+      if(dest && dest.value && dest.value.trim()) parts.push('Target: ' + dest.value.trim());
+      if(code && code.value && code.value.trim()) parts.push('HTTP: ' + code.value.trim());
+      if(err && err.value && err.value.trim()) parts.push('Error: ' + err.value.trim());
+      if(pf && parts.length) pf.value = parts.join(' | ').slice(0, 5800);
+      if(tf && dest && dest.value && dest.value.trim() && !tf.dataset.userEdited){
+        tf.value = ('Stripe, ' + dest.value.trim()).slice(0, 580);
       }
     }
     syncPrimary();
