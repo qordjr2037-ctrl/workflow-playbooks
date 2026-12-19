@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/searchops-seo-audit-mcp",
+  "title": "SearchOps Technical SEO Audit MCP",
+  "description": "Offline Technical SEO audit MCP for HTML meta/H1/JSON-LD, robots.txt/sitemap, and internal links.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-searchops"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/searchops-mcp-v0.1.0/searchops-seo-audit-mcp-0.1.0.mcpb",
+      "fileSha256": "66c584df42ce57036677eccc6464f2afdf5db422e4ae8265291601c6c5f3a903",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

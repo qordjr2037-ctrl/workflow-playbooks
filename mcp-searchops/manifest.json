@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "searchops-seo-audit-mcp",
+  "display_name": "SearchOps Technical SEO Audit MCP",
+  "version": "0.1.0",
+  "description": "Offline Technical SEO audit MCP server for HTML meta/H1/JSON-LD, robots.txt/sitemap.xml crawl diagnostics, and internal link anchor analysis.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-searchops"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/searchops-seo-audit-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/searchops-seo-audit-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "audit_html_seo",
+      "description": "Audit raw HTML for technical SEO: title/meta length, H1 structure, canonical, viewport, OpenGraph, JSON-LD validity, image alt coverage, and noindex traps."
+    },
+    {
+      "name": "audit_robots_sitemap",
+      "description": "Validate robots.txt and sitemap.xml for crawl blockers, missing Sitemap directives, non-HTTPS URLs, and duplicate entries."
+    },
+    {
+      "name": "analyze_internal_links_schema",
+      "description": "Analyze internal vs external link distribution and detect weak/generic anchor texts."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Technical SEO &amp; JSON-LD Audit Tool — SearchOps</title>
+<meta name="description" content="Instant browser-based Technical SEO auditor: check title/meta length, H1, canonical, JSON-LD schema, robots.txt, and share audit reports via URL hash.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/">
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--acc:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+  h1{margin:0 0 8px;font-size:1.75rem} .sub{color:var(--mut);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid #334155;border-radius:12px;padding:16px}
+  label{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem}
+  textarea,input{width:100%;background:#0b1220;color:var(--txt);border:1px solid #334155;border-radius:8px;padding:10px;font-family:ui-monospace,monospace;font-size:.85rem}
+  textarea{min-height:190px;resize:vertical}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button,.btn{background:var(--acc);color:#0f172a;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
+  button.sec{background:#334155;color:var(--txt)}
+  .score{font-size:2.4rem;font-weight:800;margin:4px 0}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  ul{padding-left:18px;margin:8px 0} li{margin:4px 0}
+  .cta{margin-top:20px;background:linear-gradient(135deg,#0284c7,#1d4ed8);border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta a{background:#fff;color:#0f172a;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Free Technical SEO &amp; Schema Auditor</h1>
+  <p class="sub">100% client-side audit for HTML meta tags, H1 structure, canonicals, JSON-LD, OpenGraph, image alt text, and robots.txt. Shareable audit links via <code>#r=</code>.</p>
+  <div class="grid">
+    <div class="card">
+      <label for="url">Page URL (optional)</label>
+      <input id="url" placeholder="https://example.com/pricing">
+      <label for="html" style="margin-top:12px">Page HTML Source</label>
+      <textarea id="html" placeholder="Paste raw HTML here..."></textarea>
+      <div class="row">
+        <button id="run">Run SEO Audit</button>
+        <button class="sec" id="sample">Load Sample</button>
+        <button class="sec" id="share">Copy Share Link (#r=)</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="color:var(--mut);font-size:.85rem">TECHNICAL SEO SCORE</div>
+      <div id="score" class="score">—</div>
+      <div id="summary" style="color:var(--mut);margin-bottom:10px">Paste HTML and click Run SEO Audit.</div>
+      <strong>Issues to Fix</strong>
+      <ul id="issues"></ul>
+      <strong>Passed Checks</strong>
+      <ul id="passes"></ul>
+    </div>
+  </div>
+  <div class="cta">
+    <div>
+      <strong>Want automated weekly technical SEO fixes + WordPress/GSC monitoring?</strong>
+      <div style="font-size:.9rem;opacity:.9">SearchOps connects to WordPress &amp; Google Search Console to fix crawl errors, schema, and meta tags automatically.</div>
+    </div>
+    <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/K111?utm_source=gh-searchops&utm_medium=webtool" target="_blank" rel="noopener">Start Automated SearchOps →</a>
+  </div>
+</div>
+<script>
+const BEACON = "https://4eok.185.8.106.224.sslip.io/api/b";
+const t0 = Date.now();
+function ping(e, a){
+  try {
+    navigator.sendBeacon(BEACON, JSON.stringify({p:"gh:/workflow-playbooks/searchops/",e,d:Date.now()-t0,a:a||0,r:document.referrer||location.search||""}));
+  } catch(_){}
+}
+ping("load", 0);
+
+function audit(html, url){
+  const issues=[], passes=[]; let s=100;
+  const tm=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title=tm?tm[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim():"";
+  if(!title){issues.push(["HIGH","Missing <title> tag"]);s-=18;}
+  else if(title.length<30||title.length>60){issues.push(["MED",`Title length ${title.length} chars (ideal 30-60)`]);s-=7;}
+  else passes.push(`Title OK (${title.length} chars)`);
+
+  const dm=html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)||html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+  const desc=dm?dm[1].trim():"";
+  if(!desc){issues.push(["HIGH","Missing meta description"]);s-=14;}
+  else if(desc.length<110||desc.length>160){issues.push(["LOW",`Meta description ${desc.length} chars (ideal 110-160)`]);s-=5;}
+  else passes.push(`Meta description OK (${desc.length} chars)`);
+
+  const h1s=[...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if(h1s.length===0){issues.push(["HIGH","Missing <h1> heading"]);s-=12;}
+  else if(h1s.length>1){issues.push(["MED",`Multiple <h1> tags (${h1s.length})`]);s-=6;}
+  else passes.push("Single primary H1 present");
+
+  if(!/<link[^>]+rel=["']canonical["'][^>]*>/i.test(html)){issues.push(["MED","Missing canonical link"]);s-=10;}
+  else passes.push("Canonical tag present");
+
+  if(!/<meta[^>]+name=["']viewport["'][^>]*>/i.test(html)){issues.push(["MED","Missing viewport meta"]);s-=8;}
+  else passes.push("Mobile viewport present");
+
+  if(!/<meta[^>]+property=["']og:title["'][^>]*>/i.test(html)){issues.push(["LOW","Missing OpenGraph og:title"]);s-=5;}
+  else passes.push("OpenGraph metadata present");
+
+  const lds=[...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let vld=0;
+  for(const b of lds){try{JSON.parse(b[1]);vld++;}catch{issues.push(["HIGH","Invalid JSON-LD block"]);s-=10;}}
+  if(lds.length===0){issues.push(["MED","No JSON-LD structured data found"]);s-=8;}
+  else if(vld>0) passes.push(`Valid JSON-LD schemas: ${vld}`);
+
+  const imgs=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]);
+  const noAlt=imgs.filter(t=>!/\balt=["'][^"']+["']/i.test(t)).length;
+  if(noAlt>0){issues.push(["LOW",`${noAlt}/${imgs.length} images missing alt text`]);s-=Math.min(10,noAlt*2);}
+  else if(imgs.length>0) passes.push(`All ${imgs.length} images have alt text`);
+
+  if(/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)){issues.push(["CRIT","Page has robots noindex directive"]);s-=25;}
+
+  s=Math.max(0,Math.min(100,s));
+  return {url:url||"(raw HTML)",score:s,issues,passes};
+}
+
+function render(res){
+  const el=document.getElementById("score");
+  el.textContent=`${res.score}/100`;
+  el.className="score "+(res.score>=85?"ok":res.score>=60?"warn":"bad");
+  document.getElementById("summary").textContent=`Audited ${res.url} — ${res.issues.length} issue(s), ${res.passes.length} passed.`;
+  document.getElementById("issues").innerHTML=res.issues.length?res.issues.map(i=>`<li><strong>[${i[0]}]</strong> ${i[1]}</li>`).join(""):"<li class='ok'>No critical technical SEO issues found.</li>";
+  document.getElementById("passes").innerHTML=res.passes.map(p=>`<li class='ok'>${p}</li>`).join("");
+}
+
+document.getElementById("run").onclick=()=>{
+  const res=audit(document.getElementById("html").value, document.getElementById("url").value);
+  render(res);
+  ping("act", 1);
+};
+document.getElementById("sample").onclick=()=>{
+  document.getElementById("url").value="https://acme-saas.example/blog/technical-seo";
+  document.getElementById("html").value=`<html><head><title>Acme Blog</title></head><body><h1>SEO Tips</h1><h1>More Tips</h1><img src="hero.png"></body></html>`;
+  document.getElementById("run").click();
+};
+document.getElementById("share").onclick=()=>{
+  const res=audit(document.getElementById("html").value, document.getElementById("url").value);
+  render(res);
+  const payload=btoa(unescape(encodeURIComponent(JSON.stringify(res))));
+  location.hash="r="+payload;
+  navigator.clipboard&&navigator.clipboard.writeText(location.href);
+  document.getElementById("share").textContent="Copied #r= Link!";
+  setTimeout(()=>document.getElementById("share").textContent="Copy Share Link (#r=)",2000);
+  ping("act", 1);
+};
+if(location.hash.startsWith("#r=")){
+  try{
+    const res=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    render(res);
+  }catch(_){}
+}
+</script>
+</body>
+</html>

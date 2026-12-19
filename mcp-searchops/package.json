@@ -1,0 +1,14 @@
+{
+  "name": "searchops-seo-audit-mcp",
+  "version": "0.1.0",
+  "description": "Offline Technical SEO audit MCP server for HTML meta/H1/JSON-LD, robots.txt/sitemap.xml, and internal link equity.",
+  "main": "bin/searchops-seo-audit-mcp.js",
+  "bin": {
+    "searchops-seo-audit-mcp": "bin/searchops-seo-audit-mcp.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT",
+  "author": "DeskWorks AI"
+}
