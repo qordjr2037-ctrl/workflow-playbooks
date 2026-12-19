@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.3",
+  "name": "webhook-workflow-healer-mcp",
+  "display_name": "Webhook Workflow Builder & Failure Healer MCP",
+  "version": "0.1.0",
+  "description": "Offline MCP server to design resilient Stripe/Slack/Sheets webhook automations, diagnose 429/401/422 failures, and audit webhook SLA reliability.",
+  "author": {
+    "name": "FlowMate",
+    "url": "https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/webhook-workflow-healer-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/webhook-workflow-healer-mcp.js"]
+    }
+  },
+  "tools": [
+    {"name": "design_webhook_workflow", "description": "Generate a production Stripe/SaaS webhook to Slack/Sheets automation blueprint with signature verification, idempotency, retries, and DLQ healing."},
+    {"name": "diagnose_workflow_failure", "description": "Diagnose broken webhook/Zapier/Make automation failures (429 rate limits, 401 OAuth expiry, 422 schema drift, 5xx) and output a self-healing fix."},
+    {"name": "audit_webhook_reliability", "description": "Audit webhook execution logs for SLA health, error code breakdown, and average latency."}
+  ]
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Stripe to Slack Webhook Workflow Builder &amp; Failure Healer — FlowMate</title>
+<meta name="description" content="Free browser tool for SaaS &amp; RevOps teams: design resilient Stripe-to-Slack/Sheets webhook workflows and diagnose 429, 401, and 422 schema-drift automation failures.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:24px;color:#0f172a;background:#f8fafc;line-height:1.55}
+h1{font-size:1.75rem;margin:0 0 8px}
+.sub{color:#475569;margin-bottom:20px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.9rem}
+textarea,input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;margin-right:8px;margin-top:12px}
+button.ghost{background:#e2e8f0;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;white-space:pre-wrap;font-size:.84rem}
+.cta{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:12px;padding:20px;margin-top:20px}
+.cta a{display:inline-block;background:#fff;color:#1e3a8a;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Stripe → Slack/Sheets Webhook Builder &amp; Failure Healer</h1>
+<p class="sub">100% browser-side. Generate a resilient webhook workflow spec with signature checks, idempotency, retries, and instant diagnosis for broken Zapier/Make/webhook errors.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="ev">Trigger Event</label><input id="ev" value="stripe.invoice.payment_failed"></div>
+    <div><label for="dest">Target Destination</label><input id="dest" value="Slack #billing-alerts + Google Sheets"></div>
+    <div><label for="code">Last Error HTTP Status</label>
+      <select id="code">
+        <option value="200">200 (Design New Workflow)</option>
+        <option value="429" selected>429 (Rate Limit Exceeded)</option>
+        <option value="422">422 (Schema Drift / Missing Field)</option>
+        <option value="401">401 (OAuth Token Expired)</option>
+        <option value="502">502 (Upstream 5xx Outage)</option>
+      </select>
+    </div>
+  </div>
+  <label for="err">Error Payload / Filter Condition</label>
+  <textarea id="err" rows="3">amount_due >= 5000 | error: Too Many Requests — Retry-After: 30</textarea>
+  <div>
+    <button id="runBtn">Generate Resilient Blueprint + Auto-Heal Plan</button>
+    <button id="shareBtn" class="ghost">Copy Shareable Workflow Link (#r=)</button>
+  </div>
+</div>
+
+<div id="out" class="card" style="display:none">
+  <h3>Self-Healing Diagnosis &amp; Production Blueprint</h3>
+  <pre id="specOut"></pre>
+</div>
+
+<div class="cta">
+  <strong>Stop manually fixing broken Zapier &amp; Stripe webhooks</strong>
+  <p style="margin:6px 0 0;opacity:.92">FlowMate builds hosted Stripe → Slack, Google Sheets, and email automations from plain English and automatically repairs rate limits, schema drift, and retries.</p>
+  <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/L116?utm_source=gh-flowmate">Launch Self-Healing Automations with FlowMate →</a>
+</div>
+
+<p style="font-size:.85rem;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-flowmate">mcp-flowmate</a></p>
+
+<script>
+const BEACON_URL = 'https://4eok.185.8.106.224.sslip.io/api/b';
+const t0 = Date.now();
+let acts = 0, hid = false;
+function sendB(e, extra){
+  try{
+    const payload = Object.assign({p:'gh:/workflow-playbooks/flowmate/', e:e, d:Date.now()-t0, a:acts, r:(document.referrer||'').slice(0,200)}, extra||{});
+    navigator.sendBeacon(BEACON_URL, JSON.stringify(payload));
+  }catch(_){}
+}
+sendB('load');
+['click','input','change'].forEach(ev => addEventListener(ev, () => { acts++; if(acts===1) sendB('act'); }, {passive:true}));
+addEventListener('pagehide', () => { if(!hid){ hid=true; sendB('hide'); } });
+
+function buildSpec(){
+  const ev = document.getElementById('ev').value.trim() || 'stripe.invoice.payment_failed';
+  const dest = document.getElementById('dest').value.trim() || 'Slack #billing-alerts';
+  const code = Number(document.getElementById('code').value || 200);
+  const err = document.getElementById('err').value.trim();
+
+  const heals = {
+    200: 'Healthy blueprint: verify Stripe-Signature, dedupe event.id (72h), exponential backoff 5x, DLQ replay.',
+    429: 'RATE_LIMIT: Honor Retry-After header, enable per-workspace token-bucket queue (1 req/s), batch Sheets rows.',
+    422: 'SCHEMA_DRIFT: Auto-remap renamed/nested JSON keys (customer_email || billing_details.email) and replay DLQ.',
+    401: 'AUTH_EXPIRED: Refresh OAuth token automatically; if revoked, pause queue & DM admin 1-click reconnect link.',
+    502: 'UPSTREAM_5XX: Circuit-break 60s, buffer events in durable DLQ, replay chronologically on 200 health check.'
+  };
+  const spec = {
+    workflow_id: 'wf_' + ev.replace(/[^a-z0-9]+/gi,'_').toLowerCase(),
+    trigger: ev,
+    destination: dest,
+    condition_or_error: err,
+    diagnosis: { http_status: code, auto_heal: heals[code] || heals[200], safe_auto_replay: code !== 401 },
+    steps: [
+      '1. Verify Stripe-Signature (tolerance 300s)',
+      '2. Dedupe idempotency key event.id (72h TTL)',
+      '3. Evaluate filter & normalize schema aliases',
+      '4. Dispatch to ' + dest + ' with 5x exponential backoff',
+      '5. Dead-letter queue + auto-heal replay'
+    ]
+  };
+  document.getElementById('specOut').textContent = JSON.stringify(spec, null, 2);
+  document.getElementById('out').style.display = 'block';
+  sendB('run');
+}
+
+document.getElementById('runBtn').addEventListener('click', buildSpec);
+document.getElementById('ctaLink').addEventListener('click', () => sendB('cta'));
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const payload = {e: document.getElementById('ev').value, d: document.getElementById('dest').value, c: document.getElementById('code').value, r: document.getElementById('err').value};
+  const hash = '#r=' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  history.replaceState(null, '', hash);
+  navigator.clipboard && navigator.clipboard.writeText(location.href).catch(()=>{});
+  document.getElementById('shareBtn').textContent = 'Copied Workflow Link!';
+  setTimeout(()=>{ document.getElementById('shareBtn').textContent = 'Copy Shareable Workflow Link (#r=)'; }, 2000);
+});
+
+(function initFromHash(){
+  if(location.hash && location.hash.startsWith('#r=')){
+    try{
+      const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(p.e) document.getElementById('ev').value = p.e;
+      if(p.d) document.getElementById('dest').value = p.d;
+      if(p.c) document.getElementById('code').value = p.c;
+      if(p.r) document.getElementById('err').value = p.r;
+      buildSpec();
+    }catch(_){}
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/webhook-workflow-healer-mcp",
+  "title": "Webhook Workflow Builder & Failure Healer MCP",
+  "description": "Offline Stripe/Slack/Sheets webhook workflow builder & 429/401/422 failure healer MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-flowmate"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/flowmate-mcp-v0.1.0/webhook-workflow-healer-mcp-0.1.0.mcpb",
+      "fileSha256": "99e5e67c738c9e81146c625efb79c34df7e0eb44a6603ea00f44128c99bef604",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "webhook-workflow-healer-mcp",
+  "version": "0.1.0",
+  "description": "Offline MCP server to design Stripe/Slack/Sheets webhook automations & auto-diagnose broken workflows.",
+  "main": "src/engine.js",
+  "bin": {
+    "webhook-workflow-healer-mcp": "bin/webhook-workflow-healer-mcp.js"
+  },
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": ["mcp", "webhook-workflow", "workflow-healer", "stripe-slack", "ipaas", "zapier-alternative"],
+  "author": "FlowMate",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  }
+}
