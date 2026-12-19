@@ -2,7 +2,20 @@
 
 [![workflow-playbooks MCP server](https://glama.ai/mcp/servers/qordjr2037-ctrl/workflow-playbooks/badges/score.svg)](https://glama.ai/mcp/servers/qordjr2037-ctrl/workflow-playbooks)
 
-Worked-example guides, offline MCP servers, and free browser-only workflow tools for small companies. Read them on the site: https://qordjr2037-ctrl.github.io/workflow-playbooks/
+Free 5-second online B2B workflow checkers, templates, and offline MCP servers (no sign-up, instant auto-delivered audit report). **Live Hub:** https://qordjr2037-ctrl.github.io/workflow-playbooks/?utm_source=gh-readme
+
+## Try Free 5-Second Online Tools (Instant Report, No Sign-Up)
+
+| Business Problem | Replaces | 1-Click 5-Second Free Tool |
+|---|---|---|
+| IATF 16949 / ISO 9001 8D CAPA & 5-Why Root Cause | ETQ / MasterControl | [Run Free 8D CAPA Audit](https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/?utm_source=gh-readme) |
+| WordPress Security, Plugin Risk & Maintenance Audit | WP Buffs / ManageWP | [Run Free WordPress Audit](https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/?utm_source=gh-readme) |
+| Technical SEO, Redirect Chains & Schema Check | Ahrefs / Semrush | [Run Free SEO Audit](https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/?utm_source=gh-readme) |
+| ABA UTBMS / LEDES 1998B Legal Billing & OCG Check | Clio / TimeSolv | [Run Free Legal Billing Audit](https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/?utm_source=gh-readme) |
+| Developer Onboarding & Doc-Drift PR Checklist | Swimm / Mintlify | [Run Free Onboarding Audit](https://qordjr2037-ctrl.github.io/codebase-onboarding-qa-mcp/?utm_source=gh-readme) |
+| MVP Software Scope, PRD & Sprint Estimator | Jira / Agency Quotes | [Run Free MVP Estimator](https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/?utm_source=gh-readme) |
+| Academic Manuscript Copy-Edit (Nature/IEEE/APA 7) | Paperpal / Writefull | [Run Free Manuscript Check](https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/?utm_source=gh-readme) |
+| Obsidian / Logseq / SiYuan Daily Highlight Review | Readwise / Anki | [Try Recall Vault Free](https://qordjr2037-ctrl.github.io/workflow-playbooks/recall-vault/?utm_source=gh-readme) |
 
 ## Free Interactive Browser Tools (No Sign-Up)
 
