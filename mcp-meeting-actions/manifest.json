@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "meeting-action-items-mcp",
+  "display_name": "Meeting Action Items & CRM Follow-up MCP",
+  "version": "0.1.0",
+  "description": "Extract decisions, owners, due dates, Slack/email recaps, and Jira/Linear/HubSpot/Notion task payloads from Zoom/Meet/Teams transcripts offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-meeting-actions"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-meeting-actions",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/meeting-action-items-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/meeting-action-items-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "extract_meeting_actions",
+      "description": "Extract decisions, owner/due-date action items, and blockers from meeting transcripts."
+    },
+    {
+      "name": "generate_followup_digest",
+      "description": "Generate ready-to-send Slack recap and follow-up email from meeting outcomes."
+    },
+    {
+      "name": "build_crm_task_payload",
+      "description": "Convert action items into Jira, Linear, HubSpot, or Notion API task payloads."
+    }
+  ]
+}

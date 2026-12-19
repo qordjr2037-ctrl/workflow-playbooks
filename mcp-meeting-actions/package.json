@@ -1,0 +1,15 @@
+{
+  "name": "meeting-action-items-mcp",
+  "version": "0.1.0",
+  "description": "Offline MCP server to extract decisions, owner/due-date action items, follow-up recaps, and Jira/Linear/HubSpot/Notion task payloads from meeting transcripts.",
+  "main": "bin/meeting-action-items-mcp.js",
+  "bin": {
+    "meeting-action-items-mcp": "bin/meeting-action-items-mcp.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT",
+  "author": "DeskWorks AI",
+  "keywords": ["mcp", "meeting", "action-items", "transcript", "jira", "linear", "hubspot", "notion", "slack", "productivity"]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/meeting-action-items-mcp",
+  "title": "Meeting Action Items & CRM Follow-up MCP",
+  "description": "Offline meeting transcript action-item extractor, Slack/email recap & Jira/Linear/HubSpot/Notion task MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-meeting-actions"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/meetingloop-mcp-v0.1.0/meeting-action-items-mcp-0.1.0.mcpb",
+      "fileSha256": "5b2cd7eff0e53c905b2ea342b55606b65ac8213a8f1f79eab4da18b86012dbbc",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
