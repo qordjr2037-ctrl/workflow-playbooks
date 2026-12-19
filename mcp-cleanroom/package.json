@@ -1,0 +1,42 @@
+{
+  "name": "trust-safety-moderation-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.qordjr2037-ctrl/trust-safety-moderation-mcp",
+  "description": "Offline Trust & Safety and community moderation MCP server: risk triage scoring, policy-cited moderator notices + audit logs, and community guideline gap audits.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "trust-and-safety",
+    "content-moderation",
+    "community-management",
+    "discord",
+    "discourse",
+    "policy-audit"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "DeskWorks AI"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-cleanroom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/workflow-playbooks.git",
+    "directory": "mcp-cleanroom"
+  },
+  "bin": {
+    "trust-safety-moderation-mcp": "bin/trust-safety-moderation-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

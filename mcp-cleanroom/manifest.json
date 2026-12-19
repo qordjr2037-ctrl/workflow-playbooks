@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "trust-safety-moderation-mcp",
+  "display_name": "Trust & Safety Community Moderation MCP",
+  "version": "0.1.0",
+  "description": "Offline Trust & Safety triage for Discord, Discourse, and Slack communities: score phishing/spam/PII/harassment risk, draft policy-cited mod notices + audit logs, and audit guideline coverage.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-cleanroom"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-cleanroom",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/trust-safety-moderation-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/trust-safety-moderation-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "classify_moderation_risk",
+      "description": "Score a community post/message for phishing, spam, PII/doxxing, harassment, impersonation, and NSFW risk (0-100) with recommended action."
+    },
+    {
+      "name": "draft_moderation_action",
+      "description": "Generate a neutral, policy-cited moderator notice with appeal instructions and a JSON mod-log audit record."
+    },
+    {
+      "name": "audit_community_policy",
+      "description": "Audit community guidelines against 8 standard Trust & Safety controls and return missing remediation clauses."
+    }
+  ]
+}

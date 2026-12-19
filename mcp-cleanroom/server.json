@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/trust-safety-moderation-mcp",
+  "title": "Trust & Safety Community Moderation MCP",
+  "description": "Offline Discord/Discourse moderation risk triage, policy-cited mod notices & community guideline audit MCP server.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-cleanroom"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/cleanroom-mcp-v0.1.0/trust-safety-moderation-mcp-0.1.0.mcpb",
+      "fileSha256": "ff010d755f46bbd06e5014ef17c0e763fcbdc5b9eae9f47aeef1e2cfa704d33d",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
