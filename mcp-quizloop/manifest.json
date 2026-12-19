@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "classroom-quiz-spaced-repetition-mcp",
+  "display_name": "Google Classroom Spaced-Repetition Quiz MCP",
+  "version": "0.1.0",
+  "description": "Offline MCP server for K-12 & Google Classroom teachers: turn lesson notes into spaced-repetition review quizzes, mastery gap reports, and Kahoot/Forms CSV exports.",
+  "author": {
+    "name": "QuizLoop",
+    "url": "https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/classroom-quiz-spaced-repetition-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/classroom-quiz-spaced-repetition-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "generate_classroom_quiz",
+      "description": "Convert lesson notes or key terms into a Google Classroom multiple-choice review quiz with answer key, distractors, and Kahoot/Forms CSV export."
+    },
+    {
+      "name": "build_spaced_repetition_schedule",
+      "description": "Build a 1-3-7-21 day spaced-repetition Classroom assignment calendar from unit start date and lesson topics."
+    },
+    {
+      "name": "audit_class_mastery_gaps",
+      "description": "Analyze student quiz scores by standard/question to pinpoint reteach priorities and auto-generate next-week review quiz targets."
+    }
+  ]
+}

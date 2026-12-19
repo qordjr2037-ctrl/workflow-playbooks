@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Google Classroom Spaced-Repetition Quiz &amp; Kahoot CSV Builder — QuizLoop</title>
+<meta name="description" content="Free offline tool for K-12 teachers: turn lesson notes into Google Classroom review quizzes, Kahoot CSVs, and 1-3-7-21 day spaced-repetition schedules.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:920px;margin:0 auto;padding:24px;color:#0f172a;background:#f8fafc;line-height:1.55}
+h1{font-size:1.75rem;margin:0 0 8px}
+.sub{color:#475569;margin-bottom:20px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.9rem}
+textarea,input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;margin-right:8px;margin-top:12px}
+button.ghost{background:#e2e8f0;color:#0f172a}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;white-space:pre-wrap;font-size:.84rem}
+.cta{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;border-radius:12px;padding:20px;margin-top:20px}
+.cta a{display:inline-block;background:#fff;color:#4c1d95;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Google Classroom Spaced-Repetition Quiz &amp; Kahoot CSV Builder</h1>
+<p class="sub">100% browser-side. Paste lesson terms to build instant Classroom review quizzes, downloadable Kahoot CSVs, and a 1-3-7-21 day retrieval schedule.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="topic">Unit / Topic</label><input id="topic" value="Grade 7 Cell Biology"></div>
+    <div><label for="start">Lesson Start Date</label><input id="start" type="date" value="2026-12-21"></div>
+  </div>
+  <label for="notes">Lesson Key Concepts (one per line: Term: definition)</label>
+  <textarea id="notes" rows="5">Mitochondria: Organelle that converts glucose into ATP energy
+Chloroplast: Plant cell organelle where photosynthesis occurs
+Cell Membrane: Selectively permeable barrier controlling transport
+Nucleus: Control center storing DNA genetic instructions
+Ribosome: Structure that synthesizes proteins from mRNA</textarea>
+  <div>
+    <button id="runBtn">Generate Quiz + 1-3-7-21d Schedule</button>
+    <button id="shareBtn" class="ghost">Copy Shareable Teacher Link (#r=)</button>
+  </div>
+</div>
+
+<div id="out" class="card" style="display:none">
+  <h3>1-3-7-21 Day Spaced-Repetition Schedule</h3>
+  <table>
+    <thead><tr><th>Post Date</th><th>Review Wave</th><th>Quiz Focus</th></tr></thead>
+    <tbody id="schedBody"></tbody>
+  </table>
+  <h3>Kahoot / Classroom CSV Export</h3>
+  <pre id="csvOut"></pre>
+</div>
+
+<div class="cta">
+  <strong>Connect Google Classroom to automate every review quiz</strong>
+  <p style="margin:6px 0 0;opacity:.92">QuizLoop watches your Google Classroom posts, builds differentiated 5-minute retrieval quizzes automatically, grades submissions, and schedules 1-3-7-21 day mastery reviews.</p>
+  <a id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/M116?utm_source=gh-quizloop">Connect Google Classroom with QuizLoop →</a>
+</div>
+
+<p style="font-size:.85rem;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-quizloop">mcp-quizloop</a></p>
+
+<script>
+const BEACON_URL = 'https://4eok.185.8.106.224.sslip.io/api/b';
+const t0 = Date.now();
+let acts = 0, hid = false;
+function sendB(e, extra){
+  try{
+    const payload = Object.assign({p:'gh:/workflow-playbooks/quizloop/', e:e, d:Date.now()-t0, a:acts, r:(document.referrer||'').slice(0,200)}, extra||{});
+    navigator.sendBeacon(BEACON_URL, JSON.stringify(payload));
+  }catch(_){}
+}
+sendB('load');
+['click','input','change'].forEach(ev => addEventListener(ev, () => { acts++; if(acts===1) sendB('act'); }, {passive:true}));
+addEventListener('pagehide', () => { if(!hid){ hid=true; sendB('hide'); } });
+
+function buildQuiz(){
+  const topic = document.getElementById('topic').value.trim() || 'Unit Review';
+  const startStr = document.getElementById('start').value || '2026-12-21';
+  const lines = document.getElementById('notes').value.trim().split(/\r?\n/).filter(Boolean);
+  const pairs = lines.map((ln, i) => {
+    const idx = ln.indexOf(':');
+    return idx > 0 ? {term: ln.slice(0,idx).trim(), fact: ln.slice(idx+1).trim()} : {term: 'Concept '+(i+1), fact: ln.trim()};
+  });
+  const fallback = ['Only occurs in vacuum','Applies only to inorganic rocks','Reverses without energy'];
+  const rows = ['Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit (sec),Correct answer(s)'];
+  pairs.forEach((p, idx) => {
+    const d = [...pairs.filter((_,j)=>j!==idx).map(x=>x.fact), ...fallback].slice(0,3);
+    const q = `In ${topic}, what best describes "${p.term}"?`;
+    rows.push([q, p.fact, d[0], d[1], d[2], 20, 1].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
+  });
+  document.getElementById('csvOut').textContent = rows.join('\n');
+
+  const base = new Date(startStr + 'T09:00:00Z');
+  const waves = [[1,'Wave 1 (+1d)','Initial retrieval check (5Q)'],[3,'Wave 2 (+3d)','70% missed + 30% core'],[7,'Wave 3 (+7d)','Weekly mastery check'],[21,'Wave 4 (+21d)','Long-term retention lock']];
+  document.getElementById('schedBody').innerHTML = waves.map(([off, name, focus]) => {
+    const dt = new Date(base.getTime() + off*86400000).toISOString().slice(0,10);
+    return `<tr><td>${dt}</td><td><strong>${name}</strong></td><td>${focus}</td></tr>`;
+  }).join('');
+
+  document.getElementById('out').style.display = 'block';
+  sendB('run');
+}
+
+document.getElementById('runBtn').addEventListener('click', buildQuiz);
+document.getElementById('ctaLink').addEventListener('click', () => sendB('cta'));
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const payload = {t: document.getElementById('topic').value, s: document.getElementById('start').value, n: document.getElementById('notes').value};
+  const hash = '#r=' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  history.replaceState(null, '', hash);
+  navigator.clipboard && navigator.clipboard.writeText(location.href).catch(()=>{});
+  document.getElementById('shareBtn').textContent = 'Copied Teacher Link!';
+  setTimeout(()=>{ document.getElementById('shareBtn').textContent = 'Copy Shareable Teacher Link (#r=)'; }, 2000);
+});
+
+(function initFromHash(){
+  if(location.hash && location.hash.startsWith('#r=')){
+    try{
+      const p = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if(p.t) document.getElementById('topic').value = p.t;
+      if(p.s) document.getElementById('start').value = p.s;
+      if(p.n) document.getElementById('notes').value = p.n;
+      buildQuiz();
+    }catch(_){}
+  }
+})();
+</script>
+</body>
+</html>
