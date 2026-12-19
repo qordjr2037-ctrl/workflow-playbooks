@@ -46,7 +46,8 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Highlights / Obsidian quotes *</label>
-    <textarea name="highlights" data-wa-field="highlights" rows="3" maxlength="6000" required placeholder="Paste your ==highlights== or > quotes here" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
+    <textarea name="highlights" data-wa-field="highlights" rows="3" maxlength="6000" required placeholder="Paste your ==highlights== or > quotes here" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">==Spaced repetition beats rereading by 3x on 30-day retention==
+> Active recall forces retrieval before showing the answer.</textarea>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
     <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
     <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
@@ -58,6 +59,29 @@ textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;
       <button type="submit" style="padding:11px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 8 / month</button>
     </div>
   </form>
+  <script>
+  (function(){
+    var f = document.getElementById('wa-order-form-M118');
+    if(!f) return;
+    function syncPrimary(){
+      var pf = f.querySelector('[data-wa-field="highlights"]');
+      var src = document.querySelector('textarea:not([data-wa-field])');
+      if(pf && src && src.value && src.value.trim()) pf.value = src.value.trim().slice(0, 5800);
+      if(pf && !pf.value.trim()) pf.value = '==Spaced repetition beats rereading by 3x on 30-day retention==';
+    }
+    syncPrimary();
+    document.querySelectorAll('textarea:not([data-wa-field])').forEach(function(el){el.addEventListener('input', syncPrimary);});
+    f.querySelectorAll('button[type="submit"]').forEach(function(btn){btn.addEventListener('pointerdown', syncPrimary);btn.addEventListener('click', syncPrimary);});
+    f.addEventListener('submit', function(e){
+      if(/Edge\/1[2-8]\./i.test(navigator.userAgent||'')){ e.preventDefault(); return; }
+      syncPrimary();
+      try {
+        var p = JSON.stringify({p:'gh:/recall-vault', e:'cta', d:Math.round(performance.now()), a:1, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))});
+        if(navigator.sendBeacon) navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', p);
+      } catch(err){}
+    });
+  })();
+  </script>
 </section>
 <!-- WA-EXPRESS-ORDER-END -->
 </main>

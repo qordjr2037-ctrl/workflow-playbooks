@@ -229,7 +229,11 @@ function copyShare(){
       }
     }
     syncPrimary();
-    f.addEventListener('submit', function(){
+    document.querySelectorAll('textarea:not([data-wa-field]),input:not([data-wa-field])').forEach(function(el){el.addEventListener('input', syncPrimary);});
+    f.querySelectorAll('button[type="submit"]').forEach(function(btn){btn.addEventListener('pointerdown', syncPrimary);btn.addEventListener('click', syncPrimary);});
+    f.addEventListener('submit', function(e){
+      if(/Edge\/1[2-8]\./i.test(navigator.userAgent||'')){ e.preventDefault(); return; }
+
       syncPrimary();
       try {
         var p = JSON.stringify({p:'gh:/stayon', e:'cta', d:Math.round(performance.now()), a:1, r:(document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':'')))});
