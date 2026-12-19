@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "scorm-course-builder-mcp",
+  "display_name": "SCORM & Corporate Training Course Builder MCP",
+  "version": "0.1.0",
+  "description": "Design instructional course blueprints, generate valid SCORM 1.2/2004 imsmanifest.xml packages, and build mastery quizzes offline.",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-coursemill"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-coursemill",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/scorm-course-builder-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/scorm-course-builder-mcp.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "design_training_course",
+      "description": "Design a Bloom's Taxonomy corporate training course blueprint with modules, seat time, and rollout checklist."
+    },
+    {
+      "name": "generate_scorm_manifest",
+      "description": "Generate an LMS-ready SCORM 1.2 or 2004 4th Edition imsmanifest.xml with SCO items and mastery score."
+    },
+    {
+      "name": "build_assessment_quiz",
+      "description": "Generate a scenario-based mastery quiz with answer key, rationales, and passing threshold."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/scorm-course-builder-mcp",
+  "title": "SCORM & Corporate Training Course Builder MCP",
+  "description": "Offline instructional design course blueprint, SCORM 1.2/2004 manifest & mastery quiz MCP server.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-coursemill"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/coursemill-mcp-v0.1.0/scorm-course-builder-mcp-0.1.0.mcpb",
+      "fileSha256": "5def8786380f2a361989ae2944fdb1659a43108e29272593f696e21e5c98ef5b",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "scorm-course-builder-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.qordjr2037-ctrl/scorm-course-builder-mcp",
+  "description": "Offline instructional design & corporate training MCP server: course blueprint generator, SCORM 1.2/2004 imsmanifest.xml builder, and mastery quiz generator.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "scorm",
+    "instructional-design",
+    "elearning",
+    "corporate-training",
+    "course-builder",
+    "lms"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "DeskWorks AI"
+  },
+  "homepage": "https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-coursemill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/workflow-playbooks.git",
+    "directory": "mcp-coursemill"
+  },
+  "bin": {
+    "scorm-course-builder-mcp": "bin/scorm-course-builder-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
