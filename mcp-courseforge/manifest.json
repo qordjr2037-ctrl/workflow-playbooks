@@ -1,0 +1,41 @@
+{
+  "manifest_version": "0.3",
+  "name": "sop-onboarding-course-mcp",
+  "display_name": "SOP-to-Onboarding Course & Scenario Quiz MCP",
+  "version": "0.1.0",
+  "description": "Offline SOP-to-Onboarding Course & Scenario Quiz Generator MCP server for HR, L&D, and CS teams (structured modules, source-grounded quizzes, and role training matrices).",
+  "author": {
+    "name": "DeskWorks AI",
+    "url": "https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/sop-onboarding-course-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/sop-onboarding-course-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "sop_to_onboarding_course",
+      "description": "Convert raw SOP or runbook text into a multi-day employee onboarding course with modules, learning objectives, step checklists, and manager sign-off criteria."
+    },
+    {
+      "name": "generate_role_quiz",
+      "description": "Generate source-grounded multiple-choice and scenario onboarding quiz questions with answer keys and exact SOP sentence citations."
+    },
+    {
+      "name": "build_training_matrix",
+      "description": "Generate a role-by-SOP onboarding assignment and recertification matrix with SLA deadlines, refresher cadence, and completion audit metrics."
+    }
+  ]
+}

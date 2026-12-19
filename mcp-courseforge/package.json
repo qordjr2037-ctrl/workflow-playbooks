@@ -1,0 +1,33 @@
+{
+  "name": "sop-onboarding-course-mcp",
+  "version": "0.1.0",
+  "description": "Offline SOP-to-Onboarding Course & Scenario Quiz Generator MCP server for HR, L&D, and CS team leaders (module outlines, source-grounded 10-question quizzes, role training matrices).",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "sop-onboarding-course-mcp": "bin/sop-onboarding-course-mcp.js"
+  },
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "keywords": [
+    "mcp",
+    "sop-onboarding",
+    "employee-onboarding",
+    "training-course",
+    "quiz-generator",
+    "scorm",
+    "lms",
+    "hr-ops",
+    "courseforge"
+  ],
+  "author": "DeskWorks AI",
+  "homepage": "https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

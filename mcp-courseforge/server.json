@@ -1,0 +1,22 @@
+{
+  "": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qordjr2037-ctrl/sop-onboarding-course-mcp",
+  "title": "SOP-to-Onboarding Course & Scenario Quiz MCP",
+  "description": "Offline SOP-to-onboarding course builder, source-grounded quiz generator, and role training matrix MCP.",
+  "repository": {
+    "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
+    "source": "github",
+    "subfolder": "mcp-courseforge"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/qordjr2037-ctrl/workflow-playbooks/releases/download/courseforge-mcp-v0.1.0/sop-onboarding-course-mcp-0.1.0.mcpb",
+      "fileSha256": "6f2b91a183a176f3c5b251828856bebcbb0b3917161cf6b9c02f6a505d47f3b1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

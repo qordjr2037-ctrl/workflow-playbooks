@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free SOP to Onboarding Course &amp; Quiz Generator | CourseForge</title>
+  <meta name="description" content="Convert any SOP or runbook into a multi-day employee onboarding course and source-grounded scenario quiz with exact policy citations. Free, instant, no login." />
+  <link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/" />
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --ink:#e6edf7; --muted:#9fb0cc; --acc:#38bdf8; --ok:#22c55e; --line:#24324d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 18px 64px; }
+    h1 { font-size:1.85rem; margin:0 0 8px; }
+    p.sub { color:var(--muted); margin:0 0 22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr 120px; gap:12px; margin-bottom:12px; }
+    @media (max-width:720px){ .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:0.85rem; color:var(--muted); margin-bottom:4px; }
+    input, textarea, select { width:100%; background:#0a1020; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+    textarea { min-height:150px; resize:vertical; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; }
+    button, .cta { cursor:pointer; border:0; border-radius:8px; padding:10px 16px; font-weight:600; font-size:0.95rem; text-decoration:none; display:inline-block; }
+    .btn-primary { background:var(--acc); color:#041322; }
+    .btn-ghost { background:#1a2640; color:var(--ink); border:1px solid var(--line); }
+    .cta { background:var(--ok); color:#04200e; }
+    .badge { display:inline-block; font-size:0.78rem; padding:2px 8px; border-radius:999px; background:#182745; color:var(--acc); margin-bottom:8px; }
+    .mod, .qbox { border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:12px; background:#0d1527; }
+    .cite { font-size:0.82rem; color:#86efac; margin-top:6px; }
+    .cta-box { border:1px solid #1f4d35; background:linear-gradient(135deg,#0d2219,#102033); }
+    .small { font-size:0.84rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Free Browser Tool · No Login · MCP Compatible</span>
+    <h1>SOP to Employee Onboarding Course &amp; Quiz Generator</h1>
+    <p class="sub">Paste any SOP, escalation runbook, or policy doc to generate a multi-day onboarding outline and source-grounded scenario quiz with exact SOP citations.</p>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="title">SOP / Course Title</label>
+          <input id="title" value="Customer Support Escalation &amp; Refund SOP" />
+        </div>
+        <div>
+          <label for="role">Target Role</label>
+          <input id="role" value="Tier-1 Support Specialist" />
+        </div>
+        <div>
+          <label for="days">Days</label>
+          <input id="days" type="number" min="1" max="10" value="3" />
+        </div>
+      </div>
+      <label for="sop">Paste SOP / Runbook Text (one rule or step per line/sentence)</label>
+      <textarea id="sop">Acknowledge all Priority-1 customer tickets within 15 minutes of creation.
+Never issue refunds above $250 without written approval from a Support Team Lead.
+Escalate suspected account takeovers to Security Ops within 10 minutes and lock active sessions.
+Verify customer identity with two account attributes before disclosing billing history.
+Log root cause tags and resolution notes in Zendesk before marking any ticket Solved.
+Follow up with affected enterprise customers within 24 hours after an incident postmortem.</textarea>
+      <div class="row">
+        <button class="btn-primary" id="genBtn">Generate Course &amp; Quiz</button>
+        <button class="btn-ghost" id="shareBtn">Copy Shareable Link (#r=)</button>
+        <button class="btn-ghost" id="mdBtn">Copy Markdown</button>
+        <span id="status" class="small"></span>
+      </div>
+    </div>
+
+    <div id="out"></div>
+
+    <div class="card cta-box">
+      <h2 style="margin:0 0 8px;font-size:1.25rem;">Automate Slack Onboarding, Google Drive SOP Sync &amp; Recertification</h2>
+      <p class="small" style="margin:0 0 14px;">Stop manually rebuilding quizzes whenever SOPs change. CourseForge watches your Google Drive SOP folder, auto-assigns courses on Slack <code>team_join</code>, delivers daily micro-quizzes, and tracks 100% completion proof.</p>
+      <div class="row" style="margin-top:0;">
+        <a class="cta" id="ctaLink" href="https://4eok.185.8.106.224.sslip.io/h/O119?utm_source=gh-pages&amp;utm_medium=webtool&amp;utm_campaign=courseforge">Try CourseForge ($149/mo · First Course Free) →</a>
+        <a class="btn-ghost cta" style="background:#1a2640;color:#e6edf7;" href="https://github.com/qordjr2037-ctrl/workflow-playbooks/tree/main/mcp-courseforge">Install MCP Server (Claude / Cursor)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var B_URL = 'https://4eok.185.8.106.224.sslip.io/api/b';
+      var B_PATH = 'gh:/workflow-playbooks/courseforge/';
+      var t0 = Date.now();
+      var acts = 0;
+      function sendB(ev) {
+        var payload = JSON.stringify({
+          p: B_PATH,
+          e: ev,
+          d: Math.round((Date.now() - t0) / 100) / 10,
+          a: acts,
+          r: document.referrer || ''
+        });
+        try {
+          if (navigator.sendBeacon) navigator.sendBeacon(B_URL, payload);
+        } catch (_) {}
+        try {
+          fetch(B_URL, { method: 'POST', mode: 'no-cors', body: payload, keepalive: true }).catch(function(){});
+        } catch (_) {}
+      }
+      sendB('load');
+      window.addEventListener('pagehide', function(){ sendB('leave'); });
+
+      function splitSentences(txt) {
+        return String(txt || '').replace(/\r/g, '\n').split(/(?<=[.!?])\s+|\n+/).map(function(s){
+          return s.replace(/^[-*\d.)\s]+/, '').trim();
+        }).filter(function(s){ return s.length >= 16; });
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+      }
+      var lastMd = '';
+      function render() {
+        var title = document.getElementById('title').value.trim() || 'Onboarding SOP';
+        var role = document.getElementById('role').value.trim() || 'Team Member';
+        var days = Math.max(1, Math.min(10, parseInt(document.getElementById('days').value, 10) || 3));
+        var sents = splitSentences(document.getElementById('sop').value);
+        if (!sents.length) {
+          document.getElementById('out').innerHTML = '<div class="card">Enter at least one SOP rule (>=16 characters).</div>';
+          return;
+        }
+        var chunk = Math.max(1, Math.ceil(sents.length / days));
+        var html = '<div class="card"><h2 style="margin:0 0 8px;">1. Onboarding Course Outline (' + esc(role) + ')</h2>';
+        var md = '# ' + title + ' (' + role + ' Onboarding)\n\n## Modules\n';
+        for (var i = 0; i < days; i++) {
+          var sl = sents.slice(i * chunk, (i + 1) * chunk);
+          if (!sl.length) break;
+          html += '<div class="mod"><strong>Day ' + (i+1) + ': ' + esc(title) + ' — Part ' + (i+1) + '</strong><ul>';
+          md += '\n### Day ' + (i+1) + '\n';
+          sl.forEach(function(s){
+            html += '<li>' + esc(s) + '</li>';
+            md += '- [ ] ' + s + '\n';
+          });
+          html += '</ul><div class="small">Sign-off: Score &ge; 80% on Day ' + (i+1) + ' scenario check.</div></div>';
+        }
+        html += '</div><div class="card"><h2 style="margin:0 0 8px;">2. Source-Grounded Scenario Quiz (Pass &ge; 80%)</h2>';
+        md += '\n## Quiz & Answer Key\n';
+        sents.slice(0, 10).forEach(function(s, idx){
+          var q = idx % 2 === 1
+            ? '[Scenario] A live case triggers this SOP rule for ' + role + '. What is the strictly compliant action?'
+            : 'Which procedure is required by the SOP?';
+          html += '<div class="qbox"><strong>Q' + (idx+1) + '. ' + esc(q) + '</strong>'
+            + '<ol type="A"><li><strong>' + esc(s) + '</strong> (Correct)</li>'
+            + '<li>Wait until the weekly sync before taking action.</li>'
+            + '<li>Skip logging if confirmed verbally.</li>'
+            + '<li>Handle ad-hoc without SLA escalation.</li></ol>'
+            + '<div class="cite">Source citation: "' + esc(s) + '"</div></div>';
+          md += '\n**Q' + (idx+1) + '. ' + q + '**\n- Answer: ' + s + '\n';
+        });
+        html += '</div>';
+        document.getElementById('out').innerHTML = html;
+        lastMd = md;
+      }
+
+      document.getElementById('genBtn').addEventListener('click', function(){
+        acts++; sendB('run'); render();
+        document.getElementById('status').textContent = 'Generated course & quiz.';
+      });
+      document.getElementById('shareBtn').addEventListener('click', function(){
+        acts++; sendB('share');
+        var data = { t: document.getElementById('title').value, r: document.getElementById('role').value, d: document.getElementById('days').value, s: document.getElementById('sop').value };
+        var hash = '#r=' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        history.replaceState(null, '', hash);
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(function(){});
+        document.getElementById('status').textContent = 'Shareable #r= link copied!';
+      });
+      document.getElementById('mdBtn').addEventListener('click', function(){
+        acts++; sendB('copy');
+        if (navigator.clipboard && lastMd) navigator.clipboard.writeText(lastMd).catch(function(){});
+        document.getElementById('status').textContent = 'Markdown copied!';
+      });
+      document.getElementById('ctaLink').addEventListener('click', function(){ acts++; sendB('cta'); });
+
+      if (location.hash && location.hash.indexOf('#r=') === 0) {
+        try {
+          var parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+          if (parsed.t) document.getElementById('title').value = parsed.t;
+          if (parsed.r) document.getElementById('role').value = parsed.r;
+          if (parsed.d) document.getElementById('days').value = parsed.d;
+          if (parsed.s) document.getElementById('sop').value = parsed.s;
+        } catch (_) {}
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
