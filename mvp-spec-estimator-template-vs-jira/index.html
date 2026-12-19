@@ -52,20 +52,27 @@ details{border-bottom:1px solid #1f2937;padding:10px 0}
 .wa-express-ft label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin:0;cursor:pointer}
 .wa-express-btn{padding:9px 16px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .wa-express-btn:hover{background:#4ade80}
+.wa-express-btn-pro{padding:9px 14px;border:1px solid #60a5fa;border-radius:8px;background:transparent;color:#bfdbfe;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.wa-express-btn-pro:hover{background:#1e3a8a}
+.wa-express-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 <form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K108/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/mvp-spec-estimator-template-vs-jira/',e:'cta',r:document.referrer||'',d:1000,a:1}))}catch(e){}">
   <input type="hidden" name="lang" value="en">
+  <input type="hidden" name="utm_source" value="gh-seo-k108">
   <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
   <div class="wa-express-hd">
-    <strong>1-Click Express Order (K108): Skip Manual Setup</strong>
-    <span class="wa-express-badge">2 Free Runs · Direct /h Order</span>
+    <strong>1-Click Express Order (K108): Ready in ~5 Seconds</strong>
+    <span class="wa-express-badge">1 Free Run · No Card · Instant Auto-Delivery</span>
   </div>
   <div class="wa-express-grid">
     <input type="text" name="repo" placeholder="Target stack or repo (required)" value="Next.js + Postgres + Stripe SaaS MVP" required><input type="text" name="request" placeholder="MVP feature scope (required)" value="Booking calendar, deposit checkout, admin dashboard" required><input type="email" name="email" placeholder="Work email (optional)" value="">
   </div>
   <div class="wa-express-ft">
-    <label><input type="checkbox" name="consent" value="1" checked required> Agree to generate my deliverable &amp; proceed to 2 free runs / Polar checkout</label>
-    <button class="wa-express-btn" type="submit">Generate Full Engineering PRD & Sprint Plan (2 Free Runs) →</button>
+    <label><input type="checkbox" name="consent" value="on" checked required> Agree to immediate digital delivery (~5s auto-generated HTML, no card for free run)</label>
+    <div class="wa-express-acts">
+      <button class="wa-express-btn" type="submit" name="plan" value="free">Get Free PRD &amp; Sprint Plan in 5s →</button>
+      <button class="wa-express-btn-pro" type="submit">Pro Unlimited · $499/mo</button>
+    </div>
   </div>
 </form>
 <!-- /WA_EXPRESS_ORDER_K108 -->

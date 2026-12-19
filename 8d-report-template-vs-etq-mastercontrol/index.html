@@ -52,26 +52,33 @@ details{border-bottom:1px solid #1f2937;padding:10px 0}
 .wa-express-ft label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin:0;cursor:pointer}
 .wa-express-btn{padding:9px 16px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 .wa-express-btn:hover{background:#4ade80}
+.wa-express-btn-pro{padding:9px 14px;border:1px solid #60a5fa;border-radius:8px;background:transparent;color:#bfdbfe;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.wa-express-btn-pro:hover{background:#1e3a8a}
+.wa-express-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </style>
 <form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/N104/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/8d-report-template-vs-etq-mastercontrol/',e:'cta',r:document.referrer||'',d:1000,a:1}))}catch(e){}">
   <input type="hidden" name="lang" value="en">
+  <input type="hidden" name="utm_source" value="gh-seo-n104">
   <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
   <div class="wa-express-hd">
-    <strong>1-Click Express Order (N104): Skip Manual Setup</strong>
-    <span class="wa-express-badge">2 Free Runs · Direct /h Order</span>
+    <strong>1-Click Express Order (N104): Ready in ~5 Seconds</strong>
+    <span class="wa-express-badge">2 Free Runs · No Card · Instant Auto-Delivery</span>
   </div>
   <div class="wa-express-grid">
     <input type="text" name="process" placeholder="Manufacturing process (required)" value="CNC machining & deburring station" required><input type="text" name="machine" placeholder="Machine / equipment (required)" value="5-axis CNC mill + optical gauge" required><input type="text" name="quality" placeholder="Defect / IATF check (optional)" value="Burr containment D3 & D7 SOP update"><input type="email" name="email" placeholder="Work email (optional)" value="">
   </div>
   <div class="wa-express-ft">
-    <label><input type="checkbox" name="consent" value="1" checked required> Agree to generate my deliverable &amp; proceed to 2 free runs / Polar checkout</label>
-    <button class="wa-express-btn" type="submit">Generate Audit-Ready 8D & Station SOPs (2 Free Runs) →</button>
+    <label><input type="checkbox" name="consent" value="on" checked required> Agree to immediate digital delivery (~5s auto-generated HTML, no card for free runs)</label>
+    <div class="wa-express-acts">
+      <button class="wa-express-btn" type="submit" name="plan" value="free">Get Free 8D &amp; SOP in 5s (2 Free Runs) →</button>
+      <button class="wa-express-btn-pro" type="submit">Pro Unlimited · $149/mo</button>
+    </div>
   </div>
 </form>
 <!-- /WA_EXPRESS_ORDER_N104 -->
   <div class="card">
     <h2>Side-by-Side Comparison</h2>
-    <table><thead><tr><th>Tool</th><th>Setup Time</th><th>Pricing</th><th>IATF 16949 D1-D8 + Shop-Floor SOPs</th><th>Zero-Login Free Tool</th></tr></thead><tbody><tr><td>LineDoc (N104)</td><td>2 minutes</td><td>2 free runs / $890/mo flat</td><td>Automated 8D + D3/D7 station SOPs</td><td>Yes (100% client-side)</td></tr><tr><td>ETQ Reliance</td><td>3-6 months</td><td>Enterprise quote ($30k+/yr)</td><td>Enterprise QMS suite (heavy IT)</td><td>No</td></tr><tr><td>MasterControl</td><td>3-6 months</td><td>Enterprise quote ($25k+/yr)</td><td>Regulated QMS (manual SOP writing)</td><td>No</td></tr></tbody></table>
+    <table><thead><tr><th>Tool</th><th>Setup Time</th><th>Pricing</th><th>IATF 16949 D1-D8 + Shop-Floor SOPs</th><th>Zero-Login Free Tool</th></tr></thead><tbody><tr><td>LineDoc (N104)</td><td>5 seconds</td><td>2 free runs / $149/mo flat</td><td>Automated 8D + D3/D7 station SOPs</td><td>Yes (100% client-side)</td></tr><tr><td>ETQ Reliance</td><td>3-6 months</td><td>Enterprise quote ($30k+/yr)</td><td>Enterprise QMS suite (heavy IT)</td><td>No</td></tr><tr><td>MasterControl</td><td>3-6 months</td><td>Enterprise quote ($25k+/yr)</td><td>Regulated QMS (manual SOP writing)</td><td>No</td></tr></tbody></table>
   </div>
   <div class="card">
     <h2>Copy-Paste Free Template</h2>
