@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/wordpress-security-maintenance-mcp",
   "title": "WordPress Security & Maintenance MCP",
-  "description": "Offline WordPress plugin update risk auditor, PHP debug.log WSOD diagnoser & maintenance runbook MCP.",
+  "description": "Offline WordPress plugin risk auditor, debug.log WSOD diagnoser & maintenance runbook MCP.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
     "source": "github",
