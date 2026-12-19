@@ -54,7 +54,7 @@ details{border-bottom:1px solid #1f2937;padding:10px 0}
     <button class="btn sec" type="button" onclick="copyTpl()">Copy Free Template</button>
   </div>
   <!-- WA_EXPRESS_ORDER_O104 -->
-  <form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O104/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/',e:'cta',r:document.referrer||'',d:Math.max(1000,Date.now()-t0),a:Math.max(1,acts)}))}catch(e){}">
+  <form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/O104/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/',e:'cta',r:document.referrer||location.search||'',d:Math.max(1000,Date.now()-t0),a:Math.max(1,acts)}))}catch(e){}">
     <input type="hidden" name="lang" value="en">
     <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
     <div class="wa-express-hd">
@@ -94,7 +94,7 @@ var B_URL="https://4eok.185.8.106.224.sslip.io/api/b";
 var t0=Date.now(),acts=0;
 function sendB(ev){
   try{
-    var payload=JSON.stringify({p:"gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/",e:ev,r:document.referrer||"",d:Date.now()-t0,a:acts});
+    var payload=JSON.stringify({p:"gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/",e:ev,r:document.referrer||location.search||"",d:Date.now()-t0,a:acts});
     if(navigator.sendBeacon)navigator.sendBeacon(B_URL,payload);
   }catch(e){}
 }
@@ -120,7 +120,7 @@ window.addEventListener("visibilitychange",function(){if(document.visibilityStat
     _sent = true;
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
-        p: 'gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r: document.referrer || ''
+        p: 'gh:/workflow-playbooks/wordpress-security-maintenance-checklist-vs-wp-buffs-managewp/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:document.referrer||location.search||''
       }));
     }catch(_){}
   }

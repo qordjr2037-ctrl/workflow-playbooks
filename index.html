@@ -71,7 +71,7 @@
   </form>
   <script>
   function waHubTrack(id){
-    try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/',e:'cta',r:document.referrer||'',d:1000,a:2}));}catch(e){}
+    try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/',e:'cta',r:document.referrer||location.search||'',d:1000,a:2}));}catch(e){}
   }
   (function(){
     var btns=document.querySelectorAll('.wa-tab'),panes=document.querySelectorAll('.wa-pane');
@@ -136,7 +136,7 @@
     _sent = true;
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
-        p: 'gh:/workflow-playbooks/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r: document.referrer || ''
+        p: 'gh:/workflow-playbooks/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:document.referrer||location.search||''
       }));
     }catch(_){}
   }

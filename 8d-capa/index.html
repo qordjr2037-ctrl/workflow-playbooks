@@ -320,7 +320,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     f.addEventListener('submit', function(){
       syncPrimary();
       try {
-        var p = JSON.stringify({p:'gh:/8d-capa', e:'cta', d:Math.round(performance.now()), a:1, r:document.referrer||''});
+        var p = JSON.stringify({p:'gh:/8d-capa', e:'cta', d:Math.round(performance.now()), a:1, r:document.referrer||location.search||''});
         if(navigator.sendBeacon) navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', p);
       } catch(e){}
     });
@@ -340,7 +340,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     _sent = true;
     try{
       navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', JSON.stringify({
-        p: 'gh:/workflow-playbooks/8d-capa/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r: document.referrer || ''
+        p: 'gh:/workflow-playbooks/8d-capa/', e: ev, d: Math.max(0, Date.now() - _t0), a: _acts, r:document.referrer||location.search||''
       }));
     }catch(_){}
   }
