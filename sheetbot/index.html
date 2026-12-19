@@ -127,4 +127,35 @@ dave@acme.io,East,1950,Active</textarea></div>
   }
   run(false);
 })();
-</script></body></html>
+</script>
+<!-- WA-TAP-BAR-START -->
+<style>
+body{padding-bottom:84px}
+#wa-tap-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+#wa-tap-bar a,#wa-tap-bar button{border:none;border-radius:8px;padding:10px 16px;font:600 13px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;text-align:center}
+#wa-tap-free{background:#16a34a;color:#fff;flex:1;max-width:340px}
+#wa-tap-free:hover{background:#15803d}
+#wa-tap-share{background:#334155;color:#f8fafc}
+#wa-tap-share:hover{background:#475569}
+@media(max-width:520px){#wa-tap-bar{padding:8px 10px;gap:8px}#wa-tap-bar a,#wa-tap-bar button{padding:10px 12px;font-size:12px}}
+</style>
+<div id="wa-tap-bar" role="region" aria-label="Quick actions">
+  <a id="wa-tap-free" href="https://4eok.185.8.106.224.sslip.io/h/O105?utm_source=sheetbot-tapbar">⚡ Free 60s Rollup Audit (O105)</a>
+  <button type="button" id="wa-tap-share">🔗 Share #r=</button>
+</div>
+<script>
+(function(){
+  var B="https://4eok.185.8.106.224.sslip.io/api/b";
+  function sendEv(e){
+    try{
+      if(navigator.sendBeacon) navigator.sendBeacon(B, JSON.stringify({p:"gh:"+location.pathname,e:e,d:Math.round(performance.now()),a:1,r:(document.referrer||location.search||"").slice(0,200)}));
+    }catch(x){}
+  }
+  var fb=document.getElementById("wa-tap-free");
+  if(fb){fb.addEventListener("click",function(ev){if(ev&&ev.isTrusted===false)return;sendEv("cta");});}
+  var sb=document.getElementById("wa-tap-share");
+  if(sb){sb.addEventListener("click",function(ev){if(ev&&ev.isTrusted===false)return;var orig=document.getElementById("shareBtn");if(orig)orig.click();});}
+})();
+</script>
+<!-- WA-TAP-BAR-END -->
+</body></html>
