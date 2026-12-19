@@ -138,20 +138,7 @@ document.getElementById("run").onclick=()=>{
 };
 document.getElementById("sample").onclick=()=>{
   document.getElementById("url").value="https://acme-saas.example/blog/technical-seo";
-  document.getElementById("html").value=`<html><head><title>Acme Blog</title></head><body><h1>SEO Tips</h1><h1>More Tips</h1><img src="hero.png"><footer style="margin-top:28px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.25);font-size:12px;color:#94a3b8;line-height:1.8">
-<strong>More Free Work-App Tools:</strong>
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/" style="color:#60a5fa">SEO Decay Auditor</a> ·
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/" style="color:#60a5fa">WordPress Audit</a> ·
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/stayon/" style="color:#60a5fa">SaaS Churn Calculator</a> ·
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/" style="color:#60a5fa">QuizLoop SRS</a> ·
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/" style="color:#60a5fa">SOP CourseForge</a> ·
-<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/" style="color:#60a5fa">Webhook FlowMate</a> ·
-<a href="https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/" style="color:#60a5fa">Manuscript Editor</a> ·
-<a href="https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/" style="color:#60a5fa">UTBMS Legal Time</a> ·
-<a href="https://qordjr2037-ctrl.github.io/codebase-onboarding-qa-mcp/" style="color:#60a5fa">Codebase Onboarding</a> ·
-<a href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" style="color:#60a5fa">MVP Spec Estimator</a>
-</footer>
-</body></html>`;
+  document.getElementById("html").value=`<html><head><title>Acme Blog</title></head><body><h1>SEO Tips</h1><h1>More Tips</h1><img src="hero.png"></body></html>`;
   document.getElementById("run").click();
 };
 document.getElementById("share").onclick=()=>{
@@ -171,5 +158,60 @@ if(location.hash.startsWith("#r=")){
   }catch(_){}
 }
 </script>
+<!-- WA-EXPRESS-ORDER-START -->
+<section id="express-order" style="margin:24px auto;max-width:860px;padding:20px;border:2px solid #2563eb;border-radius:12px;background:#f8fafc;color:#0f172a">
+  <h2 style="margin:0 0 6px;font-size:20px">SearchOps — 1-Click Automated SEO Technical Fix Pack</h2>
+  <p style="margin:0 0 12px;font-size:14px;color:#334155">Submit directly to our production runner — no re-typing. Start with <strong>1 free run(s)</strong> or go straight to Polar checkout.</p>
+  <form id="wa-order-form-K111" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K111/order">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Website URL *</label><input type="text" name="site" data-wa-field="site" maxlength="600" required placeholder="https://example.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Primary SEO goal *</label><textarea name="goal" data-wa-field="goal" rows="2" maxlength="6000" required placeholder="Fix Core Web Vitals, crawl budget waste, and rank top 3 for commercial keywords" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
+    <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
+      <input type="checkbox" name="consent" value="on" required checked style="margin-top:2px">
+      <span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and not professional legal/medical/financial advice.</span>
+    </label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button type="submit" style="padding:10px 18px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 499 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Try 1 free first</button>
+    </div>
+  </form>
+  <script>
+  (function(){
+    var f = document.getElementById('wa-order-form-K111');
+    if(!f) return;
+    function syncPrimary(){
+      var pf = f.querySelector('[data-wa-field="site"]');
+      var src = document.getElementById('url');
+      if(pf && !pf.value.trim() && src && src.value && src.value.trim()) pf.value = src.value.trim().slice(0, 580);
+    }
+    syncPrimary();
+    f.addEventListener('submit', function(){
+      syncPrimary();
+      try {
+        var p = JSON.stringify({p:'gh:/searchops', e:'cta', d:Math.round(performance.now()), a:1, r:document.referrer||''});
+        if(navigator.sendBeacon) navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b', p);
+      } catch(e){}
+    });
+  })();
+  </script>
+</section>
+<!-- WA-EXPRESS-ORDER-END -->
+<footer style="margin-top:28px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.25);font-size:12px;color:#94a3b8;line-height:1.8;max-width:860px;margin-left:auto;margin-right:auto">
+<strong>More Free Work-App Tools:</strong>
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/searchops/" style="color:#60a5fa">SEO Decay Auditor</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/wordfix-care/" style="color:#60a5fa">WordPress Audit</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/stayon/" style="color:#60a5fa">SaaS Churn Calculator</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/quizloop/" style="color:#60a5fa">QuizLoop SRS</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/courseforge/" style="color:#60a5fa">SOP CourseForge</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/flowmate/" style="color:#60a5fa">Webhook FlowMate</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/8d-capa/" style="color:#60a5fa">8D CAPA Auditor</a> ·
+<a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/recall-vault/" style="color:#60a5fa">Obsidian Recall Vault</a> ·
+<a href="https://qordjr2037-ctrl.github.io/academic-manuscript-editor-mcp/" style="color:#60a5fa">Manuscript Editor</a> ·
+<a href="https://qordjr2037-ctrl.github.io/time-capture-utbms-mcp/" style="color:#60a5fa">UTBMS Legal Time</a> ·
+<a href="https://qordjr2037-ctrl.github.io/codebase-onboarding-qa-mcp/" style="color:#60a5fa">Codebase Onboarding</a> ·
+<a href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" style="color:#60a5fa">MVP Spec Estimator</a>
+</footer>
 </body>
 </html>
