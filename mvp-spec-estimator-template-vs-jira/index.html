@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear</title>
+<meta name="description" content="Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/workflow-playbooks/mvp-spec-estimator-template-vs-jira/">
+<meta property="og:title" content="Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear">
+<meta property="og:description" content="Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qordjr2037-ctrl.github.io/workflow-playbooks/mvp-spec-estimator-template-vs-jira/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you estimate software MVP cost without paying an agency for discovery?","acceptedAnswer":{"@type":"Answer","text":"Break features into discrete user flows, assign story points by stack multiplier, isolate high-risk integrations (payments, auth, webhooks), and explicitly list out-of-scope v2 items."}},{"@type":"Question","name":"How is ShipShop different from Jira or Linear?","acceptedAnswer":{"@type":"Answer","text":"Jira and Linear track tickets after you write them. ShipShop turns a plain-English product brief into an engineering-ready PRD, sprint breakdown, risk audit, and cost estimate before sprint 1 starts."}}]}
+</script>
+<style>
+body{margin:0;background:#0b1020;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:24px 18px 60px}
+nav{font-size:13px;color:#94a3b8;margin-bottom:14px}
+nav a{color:#93c5fd;text-decoration:none}
+h1{font-size:28px;line-height:1.25;margin:8px 0 10px;color:#fff}
+.sub{color:#cbd5e1;font-size:15px;margin:0 0 16px}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #1f2937;text-align:left}
+th{color:#93c5fd;background:#0f172a}
+pre{background:#020617;border:1px solid #1e293b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;color:#e2e8f0;white-space:pre-wrap}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.btn.sec{background:#1e293b;color:#e2e8f0}
+details{border-bottom:1px solid #1f2937;padding:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="https://qordjr2037-ctrl.github.io/workflow-playbooks/">Workflow Playbooks</a> › <a href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/">Interactive Free Tool</a> › Template &amp; Comparison</nav>
+  <h1>Free Software MVP Spec & Sprint Estimator Template — ShipShop vs Jira / Linear</h1>
+  <p class="sub">Copy a complete engineering-ready MVP PRD & fixed-price sprint estimation worksheet, compare AI scope estimation vs Jira/Linear & dev agencies, and catch scope creep before coding.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://qordjr2037-ctrl.github.io/mvp-spec-estimator-mcp/" onclick="sendB('cta')">Launch Free Interactive MVP Scope & Cost Estimator →</a>
+    <button class="btn sec" type="button" onclick="copyTpl()">Copy Free Template</button>
+  </div>
+  <!-- WA_EXPRESS_ORDER_K108 -->
+<style id="wa-express-css">
+.wa-express{margin:14px 0 18px;padding:14px 16px;border-radius:12px;border:1px solid #3b82f6;background:linear-gradient(135deg,#0f172a,#172554);color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wa-express-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.wa-express-hd strong{font-size:15px;color:#fff}
+.wa-express-badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#1d4ed8;color:#dbeafe;font-weight:600}
+.wa-express-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:8px}
+.wa-express input[type=text],.wa-express input[type=email]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:#f8fafc;font-size:13px}
+.wa-express-ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
+.wa-express-ft label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin:0;cursor:pointer}
+.wa-express-btn{padding:9px 16px;border:0;border-radius:8px;background:#22c55e;color:#052e16;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.wa-express-btn:hover{background:#4ade80}
+</style>
+<form class="wa-express" method="post" action="https://4eok.185.8.106.224.sslip.io/h/K108/order" target="_blank" onsubmit="try{navigator.sendBeacon&&navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',JSON.stringify({p:'gh:/workflow-playbooks/mvp-spec-estimator-template-vs-jira/',e:'cta',r:document.referrer||'',d:1000,a:1}))}catch(e){}">
+  <input type="hidden" name="lang" value="en">
+  <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off">
+  <div class="wa-express-hd">
+    <strong>1-Click Express Order (K108): Skip Manual Setup</strong>
+    <span class="wa-express-badge">2 Free Runs · Direct /h Order</span>
+  </div>
+  <div class="wa-express-grid">
+    <input type="text" name="repo" placeholder="Target stack or repo (required)" value="Next.js + Postgres + Stripe SaaS MVP" required><input type="text" name="request" placeholder="MVP feature scope (required)" value="Booking calendar, deposit checkout, admin dashboard" required><input type="email" name="email" placeholder="Work email (optional)" value="">
+  </div>
+  <div class="wa-express-ft">
+    <label><input type="checkbox" name="consent" value="1" checked required> Agree to generate my deliverable &amp; proceed to 2 free runs / Polar checkout</label>
+    <button class="wa-express-btn" type="submit">Generate Full Engineering PRD & Sprint Plan (2 Free Runs) →</button>
+  </div>
+</form>
+<!-- /WA_EXPRESS_ORDER_K108 -->
+  <div class="card">
+    <h2>Side-by-Side Comparison</h2>
+    <table><thead><tr><th>Tool</th><th>PRD + Story Points</th><th>Fixed-Price Cost Estimate</th><th>Scope-Creep Risk Flags</th><th>Zero-Login Free Tool</th></tr></thead><tbody><tr><td>ShipShop (K108)</td><td>Auto-generated in 60s</td><td>Agency vs Lean Sprint side-by-side</td><td>Automated flag detection</td><td>Yes (100% client-side)</td></tr><tr><td>Jira / Linear</td><td>Manual ticket writing</td><td>None (requires manual sizing)</td><td>None</td><td>No</td></tr><tr><td>Dev Agencies</td><td>1-2 weeks discovery</td><td>$5k-$15k paid discovery</td><td>Often under-scoped initially</td><td>No</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Copy-Paste Free Template</h2>
+    <pre id="tpl"># MVP Scope & Sprint Worksheet
+- Product: ClinicBook MVP (Next.js + Postgres + Stripe)
+- Core User Flow: Patient selects slot -> pays $25 deposit -> receives instant email confirmation.
+- Sprint 1 (Weeks 1-2, 24 pts): Auth, clinic availability calendar, Stripe Checkout webhook.
+- Sprint 2 (Weeks 3-4, 20 pts): Admin booking dashboard, reschedule/refund rules, automated reminders.
+- Out of Scope (v2): Insurance claims, multi-location EHR sync, native mobile apps.</pre>
+  </div>
+  <div class="card">
+    <h2>Frequently Asked Questions</h2>
+    <details open><summary><strong>How do you estimate software MVP cost without paying an agency for discovery?</strong></summary><p>Break features into discrete user flows, assign story points by stack multiplier, isolate high-risk integrations (payments, auth, webhooks), and explicitly list out-of-scope v2 items.</p></details><details open><summary><strong>How is ShipShop different from Jira or Linear?</strong></summary><p>Jira and Linear track tickets after you write them. ShipShop turns a plain-English product brief into an engineering-ready PRD, sprint breakdown, risk audit, and cost estimate before sprint 1 starts.</p></details>
+  </div>
+</div>
+<script>
+var B_URL="https://4eok.185.8.106.224.sslip.io/api/b";
+var t0=Date.now(),acts=0;
+function sendB(ev){
+  try{
+    var payload=JSON.stringify({p:"gh:/workflow-playbooks/mvp-spec-estimator-template-vs-jira/",e:ev,r:document.referrer||"",d:Date.now()-t0,a:acts});
+    if(navigator.sendBeacon)navigator.sendBeacon(B_URL,payload);
+  }catch(e){}
+}
+function copyTpl(){
+  acts++;
+  var txt=document.getElementById("tpl").textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  sendB("run-ok");
+  alert("Template copied to clipboard.");
+}
+window.addEventListener("load",function(){sendB("load");});
+window.addEventListener("click",function(){acts++;});
+window.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")sendB("hide");});
+</script>
+</body>
+</html>

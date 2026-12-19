@@ -154,7 +154,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     try{
       var payload=JSON.stringify({p:"gh:"+location.pathname,e:ev,d:Date.now()-t0,a:a,r:document.referrer.slice(0,200)});
       if(navigator.sendBeacon){
-        navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",new Blob([payload],{type:"text/plain"}));
+        navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",payload);
       }else{
         fetch("https://4eok.185.8.106.224.sslip.io/api/b",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:payload});
       }
