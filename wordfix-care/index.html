@@ -119,7 +119,7 @@ if(location.hash.startsWith("#r=")){
   }catch{}
 }
 runAudit(); runDiag();
-try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({h:"O104",src:"gh-wordfix",ref:document.referrer||""}));}catch{}
+(function(){var t0=Date.now(),a=0,sent=0;function b(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:/workflow-playbooks/wordfix-care/",e:e,d:Date.now()-t0,a:a,r:(document.referrer||"").slice(0,200)}))}catch(_){}}b("load");["click","input","change"].forEach(function(ev){addEventListener(ev,function(){a++;if(a===1)b("act")},{passive:true})});addEventListener("pagehide",function(){if(!sent){sent=1;b("hide")}})})();
 </script>
 </body>
 </html>
