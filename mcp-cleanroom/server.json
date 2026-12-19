@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/trust-safety-moderation-mcp",
   "title": "Trust & Safety Community Moderation MCP",
-  "description": "Offline Discord/Discourse moderation risk triage, policy-cited mod notices & community guideline audit MCP server.",
+  "description": "Offline Discord/Discourse trust & safety risk triage, mod notices & policy audit MCP server.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/workflow-playbooks",
     "source": "github",
