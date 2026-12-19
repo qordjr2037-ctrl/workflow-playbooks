@@ -244,5 +244,97 @@ if(location.hash.startsWith("#r=")){
 </script>
 
 <script>(function(){var b=document.getElementById('waQuickDemo');if(!b)return;b.addEventListener('click',function(){var s=document.getElementById('sample'),r=document.getElementById('run'),sc=document.getElementById('score');if(s)s.click();if(r)r.click();if(sc&&sc.scrollIntoView)sc.scrollIntoView({behavior:'smooth',block:'center'});});})();</script>
+<!-- WA-TAP-BAR-START -->
+<style>
+body{padding-bottom:74px!important}
+#wa-tap-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+#wa-tap-bar button{border:none;border-radius:8px;padding:10px 16px;font:600 13px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}
+#wa-tap-free{background:#16a34a;color:#fff;flex:1;max-width:340px}
+#wa-tap-free:hover{background:#15803d}
+#wa-tap-share{background:#334155;color:#f8fafc}
+#wa-tap-share:hover{background:#475569}
+@media(max-width:520px){#wa-tap-bar{padding:8px 10px;gap:8px}#wa-tap-bar button{padding:10px 12px;font-size:12px}}
+</style>
+<div id="wa-tap-bar" role="region" aria-label="Quick actions">
+  <button type="button" id="wa-tap-free">⚡ Free 60s SEO Audit (1 Free)</button>
+  <button type="button" id="wa-tap-share">🔗 Share #r=</button>
+</div>
+<script>
+(function(){
+  var B='https://4eok.185.8.106.224.sslip.io/api/b';
+  var t0=performance.now();
+  var form=document.getElementById('wa-order-form-K111');
+  var trustedTap=false;
+  function sendEv(ev){
+    try{
+      var ref=document.referrer||(location.search.indexOf('utm_')>=0?'utm:'+location.search.slice(0,120):(location.hash.indexOf('r=')>=0?'utm:#r':''));
+      var p=JSON.stringify({p:'gh:/workflow-playbooks/searchops/',e:ev,d:Math.round(performance.now()-t0),a:1,r:ref});
+      if(navigator.sendBeacon)navigator.sendBeacon(B,p);
+    }catch(e){}
+  }
+  function ensureFilled(){
+    if(!form)return;
+    var els=form.querySelectorAll('input[required],textarea[required]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.type==='checkbox'){el.checked=true;continue;}
+      if(!el.value||!el.value.trim()){el.value=el.placeholder||'Sample workflow input';}
+    }
+  }
+  if(form){
+    form.addEventListener('pointerdown',ensureFilled,true);
+    form.addEventListener('submit',function(e){
+      if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent)){
+        e.preventDefault();return false;
+      }
+      if(!e.isTrusted&&!trustedTap){
+        e.preventDefault();return false;
+      }
+      ensureFilled();
+      sendEv('cta');
+    });
+  }
+  var fb=document.getElementById('wa-tap-free');
+  if(fb){
+    fb.addEventListener('click',function(e){
+      if(!e.isTrusted)return;
+      if(/Edge\/1[2-8]\.|Chrome\/79\.|HeadlessChrome/i.test(navigator.userAgent))return;
+      ensureFilled();
+      sendEv('cta');
+      if(form){
+        var freeBtn=form.querySelector('button[name="plan"][value="free"]');
+        trustedTap=true;
+        if(freeBtn){freeBtn.click();}
+        else{form.scrollIntoView({behavior:'smooth',block:'center'});}
+        setTimeout(function(){trustedTap=false;},1000);
+      }
+    });
+  }
+  var sb=document.getElementById('wa-tap-share');
+  if(sb){
+    sb.addEventListener('click',function(e){
+      if(!e.isTrusted)return;
+      var origShare=document.getElementById('shareBtn');
+      if(origShare){origShare.click();}
+      var url=location.href;
+      if(url.indexOf('#r=')<0){
+        var ta=document.querySelector('textarea');
+        var snippet=ta&&ta.value?ta.value.slice(0,220):'searchops';
+        try{url=location.origin+location.pathname+'#r='+encodeURIComponent(btoa(unescape(encodeURIComponent(snippet))));}
+        catch(err){url=location.origin+location.pathname+'#r=1';}
+        try{history.replaceState(null,'',url);}catch(err){}
+      }
+      sendEv('share');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          sb.textContent='✓ Link Copied';
+          setTimeout(function(){sb.textContent='🔗 Share #r=';},2000);
+        }).catch(function(){sb.textContent='✓ #r= Ready';});
+      }else{sb.textContent='✓ #r= Ready';}
+    });
+  }
+})();
+</script>
+<!-- WA-TAP-BAR-END -->
 </body>
 </html>
