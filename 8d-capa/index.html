@@ -293,7 +293,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
   <form id="wa-order-form-N104" method="post" action="https://4eok.185.8.106.224.sslip.io/h/N104/order">
     <input type="hidden" name="lang" value="en">
     <div style="position:absolute;left:-9999px;opacity:0" aria-hidden="true"><input type="text" name="website" value="" tabindex="-1" autocomplete="off"></div>
-    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Process description (in order) *</label><textarea name="process" data-wa-field="process" rows="2" maxlength="6000" required placeholder="CNC turning -> deburring -> CMM inspection -> ultrasonic wash -> pack" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Machine / material *</label><input type="text" name="machine" data-wa-field="machine" maxlength="600" required placeholder="Mazak QT-250 / 6061-T6 aluminum" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Quality specs / common defects (optional)</label><textarea name="quality" data-wa-field="quality" rows="2" maxlength="6000" placeholder="OD 24.00 +/-0.02mm; chatter marks on lot 42" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
+    <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Process description (in order) *</label><textarea name="process" data-wa-field="process" rows="2" maxlength="6000" required placeholder="CNC turning -> deburring -> CMM inspection -> ultrasonic wash -> pack" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">CNC turning -> deburring -> CMM inspection -> ultrasonic wash -> pack</textarea><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Machine / material *</label><input type="text" name="machine" data-wa-field="machine" maxlength="600" required value="Mazak QT-250 / 6061-T6 aluminum" placeholder="Mazak QT-250 / 6061-T6 aluminum" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Quality specs / common defects (optional)</label><textarea name="quality" data-wa-field="quality" rows="2" maxlength="6000" placeholder="OD 24.00 +/-0.02mm; chatter marks on lot 42" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"></textarea>
     <label style="display:block;font-size:13px;font-weight:600;margin:8px 0 4px">Email for delivery notice (optional)</label>
     <input type="email" name="email" maxlength="600" placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit">
     <label style="display:flex;align-items:flex-start;gap:8px;margin:10px 0 14px;font-size:12px;color:#475569">
@@ -301,8 +301,8 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
       <span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and not professional legal/medical/financial advice.</span>
     </label>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <button type="submit" style="padding:10px 18px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 149 / month</button>
-      <button type="submit" name="plan" value="free" style="padding:10px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Try 2 free first</button>
+      <button type="submit" name="plan" value="free" style="padding:11px 20px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Try 2 free first — 60s SOP/8D pack (No card)</button>
+      <button type="submit" style="padding:11px 18px;background:#fff;color:#1e293b;border:1px solid #94a3b8;border-radius:8px;font-weight:700;cursor:pointer">Pay &amp; start · US$ 149 / month</button>
     </div>
   </form>
   <script>
@@ -311,12 +311,21 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
     if(!f) return;
     function syncPrimary(){
       var pf = f.querySelector('[data-wa-field="process"]');
-      if(pf && !pf.value.trim()){
-        var src = document.querySelector('textarea:not([data-wa-field])');
-        if(src && src.value && src.value.trim()) pf.value = src.value.trim().slice(0, 5800);
-      }
+      var mf = f.querySelector('[data-wa-field="machine"]');
+      var qf = f.querySelector('[data-wa-field="quality"]');
+      var part = document.getElementById('part');
+      var def = document.getElementById('defect');
+      var ica = document.getElementById('ica');
+      if(mf && part && part.value && part.value.trim()) mf.value = part.value.trim().slice(0, 580);
+      if(mf && !mf.value.trim()) mf.value = 'Mazak QT-250 / 6061-T6 aluminum';
+      if(pf && ica && ica.value && ica.value.trim()) pf.value = ('8D Containment & SOP: ' + ica.value.trim()).slice(0, 5800);
+      if(pf && !pf.value.trim()) pf.value = 'CNC turning -> deburring -> CMM inspection -> ultrasonic wash -> pack';
+      if(qf && def && def.value && def.value.trim()) qf.value = def.value.trim().slice(0, 5800);
     }
     syncPrimary();
+    ['part','defect','ica'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input', syncPrimary); });
+    ['genBtn','sampleBtn'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('click', function(){ setTimeout(syncPrimary, 30); }); });
+    f.querySelectorAll('button[type="submit"]').forEach(function(btn){ btn.addEventListener('click', syncPrimary); });
     f.addEventListener('submit', function(){
       syncPrimary();
       try {
